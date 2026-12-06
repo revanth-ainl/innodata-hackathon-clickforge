@@ -1,0 +1,39 @@
+# Second target profile, used to check that the factory is not tied to click.
+
+[target]
+name = "itsdangerous"
+description = "the `itsdangerous` Python library (pallets/itsdangerous), which signs data so it can be passed to untrusted environments and verified on return"
+repo_url = "https://github.com/pallets/itsdangerous.git"
+repository = "pallets/itsdangerous"
+license = "BSD-3-Clause"
+language = "python"
+release = "2.2.0"
+base_commit = "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+
+source_dir = "src/itsdangerous"
+tests_dir = "tests"
+style_example = "tests/test_itsdangerous/test_signer.py"
+omit_from_proposals = []
+novelty_paths = ["src", "docs", "CHANGES.rst"]
+
+apt_packages = []
+test_requirements = ["pytest==8.4.2", "freezegun==1.5.1"]
+
+testing_tools = "pytest (freezegun is available for time-dependent behaviour)"
+test_fixtures = "import itsdangerous directly; use freezegun.freeze_time for anything that depends on the current time"
+error_types = "itsdangerous exception type is raised (for example itsdangerous.BadSignature / itsdangerous.SignatureExpired / itsdangerous.BadPayload)"
+generic_words = ["signer", "serializer", "sign", "signature", "itsdangerous"]
+
+default_focus = ["signing", "serialization", "timestamps"]
+
+[focus.signing]
+description = "Signer: key derivation, signing algorithms, separators, sign/unsign/validate and key rotation."
+files = ["src/itsdangerous/signer.py", "src/itsdangerous/__init__.py"]
+
+[focus.serialization]
+description = "Serializer and URLSafeSerializer: payload dumping/loading, compression, salts, fallback signers."
+files = ["src/itsdangerous/serializer.py", "src/itsdangerous/url_safe.py", "src/itsdangerous/__init__.py"]
+
+[focus.timestamps]
+description = "TimestampSigner and TimedSerializer: timestamp encoding, max_age checks, expiry errors and their metadata."
+files = ["src/itsdangerous/timed.py", "src/itsdangerous/exc.py"]

@@ -7,11 +7,11 @@ description = "{{TITLE}}"
 keywords = {{KEYWORDS}}
 
 [metadata]
-repository = "https://github.com/pallets/click"
-repository_name = "pallets/click"
+repository = "{{REPO_URL}}"
+repository_name = "{{REPOSITORY}}"
 base_release = "{{BASE_RELEASE}}"
 base_commit = "{{BASE_COMMIT}}"
-license = "BSD-3-Clause"
+license = "{{LICENSE}}"
 task_type = "feature"
 category = "{{CATEGORY}}"
 difficulty = "{{DIFFICULTY}}"

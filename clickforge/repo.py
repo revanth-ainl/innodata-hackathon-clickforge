@@ -1,4 +1,4 @@
-"""Access to the click checkout: cloning, API mapping, novelty search, patching."""
+"""Access to the target repository checkout: cloning, API mapping, novelty search, patching."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def git(*args: str, cwd: Path, check: bool = True) -> str:
 
 
 def ensure_clone() -> Path:
-    """Clone click (full history, needed for the novelty check) and pin the base commit."""
+    """Clone the target repository (full history, needed for the novelty check) and pin the base commit."""
     path = settings.click_dir
     if not (path / ".git").exists():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,11 +48,11 @@ def read(repo: Path, rel: str) -> str:
 
 
 def source_files(repo: Path) -> list[str]:
-    return sorted(str(p.relative_to(repo)) for p in (repo / "src/click").glob("*.py"))
+    return sorted(str(p.relative_to(repo)) for p in (repo / settings.target.source_dir).rglob("*.py"))
 
 
 def api_summary(repo: Path) -> str:
-    """Compact outline of click's public API: classes, methods and functions with signatures."""
+    """Compact outline of the public API: classes, methods and functions with signatures."""
     lines: list[str] = []
     for rel in source_files(repo):
         tree = ast.parse(read(repo, rel))
@@ -88,7 +88,7 @@ def search_upstream(repo: Path, terms: list[str]) -> dict[str, list[str]]:
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{3,}", term):
             continue
         out = git(
-            "grep", "-n", "-w", "-I", "-e", term, ref, "--", "src", "docs", "CHANGES.rst",
+            "grep", "-n", "-w", "-I", "-e", term, ref, "--", *settings.target.novelty_paths,
             cwd=repo, check=False,
         )
         matches = [line for line in out.splitlines() if line.strip()]
@@ -99,9 +99,9 @@ def search_upstream(repo: Path, terms: list[str]) -> dict[str, list[str]]:
 
 @contextmanager
 def worktree():
-    """A throwaway copy of click at the base commit."""
+    """A throwaway copy of the repository at the base commit."""
     tmp = Path(tempfile.mkdtemp(prefix="clickforge-wt-"))
-    target = tmp / "click"
+    target = tmp / settings.target.name
     git("worktree", "add", "-q", "--detach", str(target), settings.base_commit, cwd=settings.click_dir)
     try:
         yield target

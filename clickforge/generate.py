@@ -37,7 +37,7 @@ def strip_fences(code: str) -> str:
 def parse_edits(text: str) -> list[dict]:
     edits = []
     for block in tags(text, "edit"):
-        file = tag(block, "file")
+        file = tag(block, "file") or tag(block, "path")  # models occasionally use <path>
         m = re.search(r"<search>(.*?)</search>\s*<replace>(.*?)</replace>", block, re.S)
         if not file or not m:
             continue
@@ -92,7 +92,7 @@ class Recorder:
         with self._lock:
             self.calls += 1
             stem = f"{self.calls:02d}_{name}"
-        resp = llm.complete(prompts.SYSTEM, prompt)
+        resp = llm.complete(prompts.render(prompts.SYSTEM), prompt)
         with self._lock:
             self.llm_seconds += resp.seconds
         (self.run_dir / f"{stem}.prompt.md").write_text(prompt)
@@ -117,7 +117,7 @@ def sources_block(click_dir: Path, files: list[str]) -> str:
 
 
 def test_style_example(click_dir: Path) -> str:
-    lines = (click_dir / "tests/test_options.py").read_text().splitlines()
+    lines = (click_dir / settings.target.style_example).read_text().splitlines()
     return "\n".join(lines[:70])
 
 
@@ -125,8 +125,8 @@ def test_style_example(click_dir: Path) -> str:
 
 def propose(llm: LLM, rec: Recorder, click_dir: Path, subsystem: str, taken: list[str], n: int = 3) -> list[Feature]:
     info = prompts.SUBSYSTEMS[subsystem]
-    files = [f for f in info["files"] if f != "src/click/core.py"]
-    text = rec.ask(llm, "propose", prompts.PROPOSE.format(
+    files = [f for f in info["files"] if f not in settings.target.omit_from_proposals]
+    text = rec.ask(llm, "propose", prompts.render(prompts.PROPOSE, 
         release=settings.base_release, commit=settings.base_commit, subsystem=subsystem,
         description=info["description"], api=repo.api_summary(click_dir),
         sources=sources_block(click_dir, files) or "(see API outline; core.py omitted for brevity)",
@@ -143,15 +143,14 @@ def propose(llm: LLM, rec: Recorder, click_dir: Path, subsystem: str, taken: lis
             summary=(tag(block, "summary") or "").strip(),
             subsystem=subsystem,
             api_names=[a.strip() for a in (tag(block, "api_names") or "").split(",") if a.strip()],
-            files=[f.strip() for f in (tag(block, "files") or "").split(",") if f.strip().startswith("src/click/")]
+            files=[f.strip() for f in (tag(block, "files") or "").split(",") if f.strip().startswith(settings.target.source_dir + "/")]
             or info["files"],
             difficulty=(tag(block, "difficulty") or "medium").strip(),
         ))
     return features
 
 
-GENERIC_WORDS = {"option", "options", "command", "commands", "click", "param", "parameter",
-                 "support", "add", "custom", "new", "group", "type", "value", "values"}
+GENERIC_WORDS = {"support", "add", "custom", "new", "value", "values", *settings.target.generic_words}
 
 
 def _concept(text: str) -> set[str]:
@@ -191,7 +190,7 @@ def novelty_filter(click_dir: Path, features: list[Feature], rec: Recorder,
 
 
 def write_spec(llm: LLM, rec: Recorder, click_dir: Path, feat: Feature) -> str:
-    text = rec.ask(llm, "spec", prompts.SPEC.format(
+    text = rec.ask(llm, "spec", prompts.render(prompts.SPEC, 
         title=feat.title, summary=feat.summary, release=settings.base_release,
         sources=sources_block(click_dir, feat.files),
     ))
@@ -202,7 +201,7 @@ def write_spec(llm: LLM, rec: Recorder, click_dir: Path, feat: Feature) -> str:
 
 
 def write_solution(llm: LLM, rec: Recorder, click_dir: Path, cand: Candidate) -> list[dict]:
-    text = rec.ask(llm, "solution", prompts.SOLUTION.format(
+    text = rec.ask(llm, "solution", prompts.render(prompts.SOLUTION, 
         release=settings.base_release, instruction=cand.instruction,
         sources=sources_block(click_dir, cand.feature.files),
     ))
@@ -210,7 +209,7 @@ def write_solution(llm: LLM, rec: Recorder, click_dir: Path, cand: Candidate) ->
 
 
 def write_tests(llm: LLM, rec: Recorder, click_dir: Path, cand: Candidate) -> str:
-    text = rec.ask(llm, "tests", prompts.TESTS.format(
+    text = rec.ask(llm, "tests", prompts.render(prompts.TESTS, 
         instruction=cand.instruction, api=repo.api_summary(click_dir),
         example=test_style_example(click_dir), feature_file=cand.feature_file,
     ))
@@ -261,14 +260,14 @@ def validate(cand: Candidate) -> Verdict:
     if len(f2p) < settings.min_feature_tests:
         problems.append(
             f"only {len(f2p)} feature tests fail before and pass after the change "
-            f"(need at least {settings.min_feature_tests}); tests passing on unmodified click: "
+            f"(need at least {settings.min_feature_tests}); tests passing on the unmodified repository: "
             + (", ".join(base_pass_feature) or "none")
         )
 
     upstream_base = {t for t, o in base.outcomes.items() if o == "passed" and not t.startswith(prefix)}
     regressions = sorted(t for t in upstream_base if patched.outcomes.get(t) != "passed")
     if regressions:
-        problems.append("existing click tests broken by the solution: " + ", ".join(regressions[:30]))
+        problems.append("existing upstream tests broken by the solution: " + ", ".join(regressions[:30]))
     if not upstream_base:
         problems.append("baseline run produced no passing upstream tests (environment problem)")
 
@@ -281,7 +280,7 @@ def validate(cand: Candidate) -> Verdict:
 
 
 def repair(llm: LLM, rec: Recorder, click_dir: Path, cand: Candidate, problems: list[str], log: str) -> None:
-    text = rec.ask(llm, "repair", prompts.REPAIR.format(
+    text = rec.ask(llm, "repair", prompts.render(prompts.REPAIR, 
         instruction=cand.instruction, release=settings.base_release, patch=cand.patch or "(none)",
         feature_file=cand.feature_file, tests=cand.tests,
         sources=sources_block(click_dir, cand.feature.files),
@@ -292,6 +291,11 @@ def repair(llm: LLM, rec: Recorder, click_dir: Path, cand: Candidate, problems: 
     new_edits = parse_edits(text)
     if new_edits:
         cand.edits = new_edits
+    elif "<edit>" in text:
+        # never silently keep the old solution when the model tried to replace it
+        rec.note("repair contained <edit> blocks that could not be parsed")
+        cand.history.append({"round": "repair", "ok": False,
+                             "problems": ["repair edits were malformed and ignored"]})
     new_tests = tag(text, "test_file")
     if new_tests:
         cand.tests = strip_fences(new_tests)

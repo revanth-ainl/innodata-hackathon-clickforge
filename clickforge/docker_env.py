@@ -32,7 +32,17 @@ def docker_bin() -> str:
 
 
 def render_dockerfile() -> str:
-    return (TEMPLATES_DIR / "Dockerfile").read_text().replace("{{BASE_COMMIT}}", settings.base_commit)
+    t = settings.target
+    values = {
+        "{{BASE_COMMIT}}": t.base_commit,
+        "{{REPO_URL}}": t.repo_url,
+        "{{APT_PACKAGES}}": " ".join(["git", "ca-certificates", *t.apt_packages]),
+        "{{TEST_REQUIREMENTS}}": " ".join(f'"{r}"' for r in t.test_requirements),
+    }
+    text = (TEMPLATES_DIR / "Dockerfile").read_text()
+    for key, value in values.items():
+        text = text.replace(key, value)
+    return text
 
 
 def build_base_image(force: bool = False) -> str:

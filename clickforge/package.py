@@ -29,9 +29,12 @@ def write_task(cand: Candidate, model: str, out_root: Path | None = None) -> Pat
     replacements = {
         "{{TASK_ID}}": cand.feature.id,
         '"{{TITLE}}"': _toml_str(cand.feature.title),
-        "{{KEYWORDS}}": json.dumps(["click", "python", "feature", cand.feature.subsystem]),
+        "{{KEYWORDS}}": json.dumps([settings.target.name, settings.target.language, "feature", cand.feature.subsystem]),
         "{{BASE_RELEASE}}": settings.base_release,
         "{{BASE_COMMIT}}": settings.base_commit,
+        "{{REPO_URL}}": settings.target.repo_url.removesuffix(".git"),
+        "{{REPOSITORY}}": settings.target.repository,
+        "{{LICENSE}}": settings.target.license,
         "{{CATEGORY}}": cand.feature.subsystem,
         "{{DIFFICULTY}}": cand.feature.difficulty,
         "{{MODEL}}": model,

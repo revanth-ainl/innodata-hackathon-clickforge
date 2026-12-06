@@ -1,67 +1,32 @@
 """Prompt templates. Every model response uses simple XML-style tags so that
 source code containing quotes or braces never needs escaping."""
 
+from .config import settings
+
 SYSTEM = """\
-You are a senior maintainer of the `click` Python library (pallets/click).
-You design and implement realistic new features for click, the kind a real user
+You are a senior maintainer of {project_description}.
+You design and implement realistic new features for {project}, the kind a real user
 would request in an issue and a maintainer would merge. You write precise
-specifications, clean idiomatic code that matches click's style, and focused
-pytest tests. You always answer in exactly the tag format requested, with no
+specifications, clean idiomatic code that matches {project}'s style, and focused
+tests. You always answer in exactly the tag format requested, with no
 extra commentary outside the tags."""
 
-SUBSYSTEMS = {
-    "command-dispatch": {
-        "description": "How groups resolve, register and invoke subcommands "
-        "(Group, Command lookup, decorators, chaining, invocation flow).",
-        "files": ["src/click/core.py", "src/click/decorators.py"],
-    },
-    "option-constraints": {
-        "description": "Validation rules spanning several parameters "
-        "(relationships between options/arguments, conflicts, requirements), "
-        "and the error reporting for violations.",
-        "files": ["src/click/core.py", "src/click/decorators.py", "src/click/exceptions.py"],
-    },
-    "value-sources": {
-        "description": "Where parameter values come from and in what order "
-        "(command line, environment variables, default_map, defaults, "
-        "ParameterSource) and how they are normalised.",
-        "files": ["src/click/core.py"],
-    },
-    "param-types": {
-        "description": "Parameter types that convert and validate raw strings "
-        "(click.types: ParamType subclasses, ranges, choices, paths).",
-        "files": ["src/click/types.py", "src/click/__init__.py"],
-    },
-    "help-formatting": {
-        "description": "How help pages and usage text are rendered "
-        "(HelpFormatter, format_help/format_options/format_epilog, sections).",
-        "files": ["src/click/formatting.py", "src/click/core.py"],
-    },
-    "testing-utilities": {
-        "description": "click.testing: CliRunner, Result and helpers used to test CLIs.",
-        "files": ["src/click/testing.py"],
-    },
-    "terminal-ui": {
-        "description": "Terminal helpers in click.termui and click.utils "
-        "(prompt, confirm, echo, style, progressbar, format_filename).",
-        "files": ["src/click/termui.py", "src/click/utils.py"],
-    },
-}
+# Focus areas come from the target profile (clickforge/targets/<name>.toml).
+SUBSYSTEMS: dict[str, dict] = settings.target.focus
+DEFAULT_SUBSYSTEMS: list[str] = settings.target.default_focus
 
-DEFAULT_SUBSYSTEMS = [
-    "command-dispatch",
-    "option-constraints",
-    "value-sources",
-    "param-types",
-    "help-formatting",
-]
+
+def render(template: str, **fields: str) -> str:
+    """Fill a prompt template with the target's project fields plus stage fields."""
+    return template.format(**{**settings.target.prompt_fields(), **fields})
+
 
 PROPOSE = """\
-We are generating feature-development tasks for click {release} (commit {commit}).
+We are generating feature-development tasks for {project} {release} (commit {commit}).
 
 Focus area: **{subsystem}** - {description}
 
-Public API outline of click at this commit:
+Public API outline of {project} at this commit:
 <api>
 {api}
 </api>
@@ -74,10 +39,10 @@ Features already chosen for other tasks (do not overlap with these):
 
 Propose {n} candidate NEW features for this focus area. Each must:
 - be genuine new behaviour or a change to existing behaviour, not a bug fix;
-- not exist in click today (check the source above carefully);
-- be realistic: something click users have plausibly asked for;
-- be implementable in roughly 30-150 lines inside src/click without new dependencies;
-- be fully testable offline with pytest and click.testing.CliRunner;
+- not exist in {project} today (check the source above carefully);
+- be realistic: something {project} users have plausibly asked for;
+- be implementable in roughly 30-150 lines inside {source_dir} without new dependencies;
+- be fully testable offline with {testing_tools};
 - keep every existing behaviour working when the feature is not used (backwards compatible);
 - have several distinct, checkable rules or edge cases (so tests can give partial credit).
 
@@ -87,18 +52,18 @@ Answer with exactly {n} blocks:
 <title>One-line title</title>
 <summary>3-6 sentences describing the behaviour, the public API and the main rules.</summary>
 <api_names>comma-separated NEW identifiers (parameter names, classes, functions) that do not exist yet</api_names>
-<files>comma-separated src/click files that will change</files>
+<files>comma-separated {source_dir} files that will change</files>
 <difficulty>easy|medium|hard</difficulty>
 </feature>
 """
 
 SPEC = """\
-Write the task description (instruction.md) for this new click feature.
+Write the task description (instruction.md) for this new {project} feature.
 
 Feature: {title}
 Summary: {summary}
 
-click version: {release}. Relevant current source:
+{project} version: {release}. Relevant current source:
 {sources}
 
 The instruction is the ONLY thing the implementing engineer will see. It must:
@@ -106,7 +71,7 @@ The instruction is the ONLY thing the implementing engineer will see. It must:
 - specify the exact public API (names, parameters, defaults, types, where it is exported);
 - state every behavioural rule as a numbered list, including edge cases and precedence;
 - give exact error messages (verbatim strings) for every error case, and say which
-  click exception type is raised (for example click.UsageError / click.BadParameter);
+  {error_types};
 - include one or two short usage examples with the expected output;
 - state that existing behaviour must not change when the feature is not used;
 - NOT mention tests, test files, grading, or the hidden test suite;
@@ -119,7 +84,7 @@ Answer with:
 """
 
 SOLUTION = """\
-Implement the following feature in click {release}.
+Implement the following feature in {project} {release}.
 
 <instruction>
 {instruction}
@@ -129,8 +94,8 @@ Current source of the files you may change (exact contents):
 {sources}
 
 Rules:
-- Change only files under src/click. Do not add or change tests.
-- Match click's code style, typing and docstring conventions.
+- Change only files under {source_dir}. Do not add or change tests.
+- Match {project}'s code style, typing and docstring conventions.
 - Keep all existing behaviour working.
 
 Express the change as search/replace edits. Each <search> block must be copied
@@ -139,7 +104,7 @@ keep blocks short (3-20 lines) but unique. Put the code on its own lines between
 the tags. Use an empty <search></search> only to create a brand-new file.
 
 <edit>
-<file>src/click/core.py</file>
+<file>{example_file}</file>
 <search>
 ...exact existing lines...
 </search>
@@ -153,28 +118,27 @@ Return one or more <edit> blocks and nothing else.
 
 TESTS = """\
 Write a hidden pytest test module that checks whether an engineer implemented
-this click feature correctly, using ONLY the specification below.
+this {project} feature correctly, using ONLY the specification below.
 
 <instruction>
 {instruction}
 </instruction>
 
-Public API outline of click (before the feature):
+Public API outline of {project} (before the feature):
 <api>
 {api}
 </api>
 
-Example of click's own test style:
+Example of {project}'s own test style:
 <example>
 {example}
 </example>
 
 Requirements:
-- File name will be tests/{feature_file}; a `runner` fixture (a click.testing.CliRunner)
-  is available from click's conftest.py, or create CliRunner() directly.
+- File name will be tests/{feature_file}; {test_fixtures}.
 - Write between 8 and 14 independent test functions; each checks one rule from
   the specification, including edge cases and exact error messages.
-- Every test must FAIL on click without the feature and PASS with a correct implementation.
+- Every test must FAIL on {project} without the feature and PASS with a correct implementation.
   Do not write tests that only check pre-existing behaviour.
 - Only use the public API described in the specification; do not depend on private
   helpers or on implementation details that the specification leaves open.
@@ -191,13 +155,13 @@ Answer with:
 """
 
 REPAIR = """\
-A generated click feature task failed validation. Fix it.
+A generated {project} feature task failed validation. Fix it.
 
 <instruction>
 {instruction}
 </instruction>
 
-Current reference solution (diff against click {release}):
+Current reference solution (diff against {project} {release}):
 <patch>
 {patch}
 </patch>
@@ -229,6 +193,17 @@ The instruction is the source of truth. Decide what is wrong:
 - If the instruction itself is ambiguous, you may also return a complete corrected
   <instruction>; keep the same feature.
 
+Edit format (same as before; <search> must be copied verbatim from the ORIGINAL file):
+<edit>
+<file>{example_file}</file>
+<search>
+...exact existing lines...
+</search>
+<replace>
+...new lines...
+</replace>
+</edit>
+
 Return any combination of: one or more <edit> blocks (complete solution),
 one <test_file>, one <instruction>. Start with a one-line <diagnosis>...</diagnosis>.
 """
@@ -241,7 +216,7 @@ hidden tests do NOT detect. Strengthen the tests.
 {instruction}
 </instruction>
 
-Reference solution (diff against click {release}):
+Reference solution (diff against {project} {release}):
 <patch>
 {patch}
 </patch>

@@ -10,6 +10,7 @@ __pycache__/
 
 # Local working state
 work/
+work-*/
 jobs/
 .harbor/
 *.log
@@ -18,3 +19,7 @@ jobs/
 .DS_Store
 .idea/
 .vscode/
+work-gen*.log
+
+# Harbor verifier logs are part of the validation evidence
+!evidence/**/*.log
