@@ -1,0 +1,31 @@
+schema_version = "1.4"
+
+[task]
+name = "clickforge/{{TASK_ID}}"
+version = "1.0.0"
+description = "{{TITLE}}"
+keywords = {{KEYWORDS}}
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repository_name = "pallets/click"
+base_release = "{{BASE_RELEASE}}"
+base_commit = "{{BASE_COMMIT}}"
+license = "BSD-3-Clause"
+task_type = "feature"
+category = "{{CATEGORY}}"
+difficulty = "{{DIFFICULTY}}"
+generator = "clickforge"
+generator_model = "{{MODEL}}"
+created_at = "{{CREATED_AT}}"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
