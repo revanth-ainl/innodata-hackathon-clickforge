@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Local working state
+work/
+jobs/
+.harbor/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
