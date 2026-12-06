@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__17-37-05",
+    "jobs_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/duration-param-type__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/duration-param-type"
+        }
+    ]
+}

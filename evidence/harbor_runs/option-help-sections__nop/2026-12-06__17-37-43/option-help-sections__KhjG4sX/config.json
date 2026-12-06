@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-help-sections"
+    },
+    "trial_name": "option-help-sections__KhjG4sX",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-help-sections__nop/2026-12-06__17-37-43",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "da3670e5-bb81-4f06-a445-0081d2185503"
+}

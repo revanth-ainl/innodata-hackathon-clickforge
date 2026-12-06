@@ -1,0 +1,30 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:14 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 14s
+Results written to /Users/revanth/Projectes/Projectes/Innodata AI 
+Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matc
+hing__nop/2026-12-06__17-36-29/result.json
+Inspect results by running `harbor view 
+/Users/revanth/Projectes/Projectes/Innodata AI 
+Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matc
+hing__nop`
+Share results by running `harbor upload 
+/Users/revanth/Projectes/Projectes/Innodata AI 
+Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matc
+hing__nop/2026-12-06__17-36-29`
+
+
+--- stderr ---

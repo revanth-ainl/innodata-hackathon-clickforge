@@ -1,0 +1,568 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFFFFFFFFFF................................................. [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+...........................................................sssssssssssss [ 63%]
+ssssssss..................ss............................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..............................s......................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+___________ test_default_map_before_environment_and_commandline_wins ___________
+
+runner = <click.testing.CliRunner object at 0xffffb8b83ec0>
+
+    def test_default_map_before_environment_and_commandline_wins(runner):
+        from click.core import ParameterSource
+    
+        serve = _make_serve(
+            {
+                "default_map": {"port": 8000},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        result = runner.invoke(serve, [], env={"APP_PORT": "9000"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:29: AssertionError
+___________ test_environment_omitted_ignores_envvar_and_auto_prefix ____________
+
+runner = <click.testing.CliRunner object at 0xffffb26ab530>
+
+    def test_environment_omitted_ignores_envvar_and_auto_prefix(runner):
+        from click.core import ParameterSource
+    
+        serve = _make_serve({"value_source_order": (ParameterSource.DEFAULT_MAP,)})
+        result = runner.invoke(serve, [], env={"APP_PORT": "9000"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:55: AssertionError
+____________ test_default_map_omitted_ignored_including_get_default ____________
+
+runner = <click.testing.CliRunner object at 0xffffb26a8470>
+
+    def test_default_map_omitted_ignored_including_get_default(runner):
+        from click.core import ParameterSource
+    
+        serve = _make_serve(
+            {
+                "default_map": {"port": 8000},
+                "value_source_order": (ParameterSource.ENVIRONMENT,),
+            }
+        )
+        result = runner.invoke(serve, [])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:84: AssertionError
+___________________ test_empty_order_uses_parameter_default ____________________
+
+runner = <click.testing.CliRunner object at 0xffffb26a9df0>
+
+    def test_empty_order_uses_parameter_default(runner):
+        serve = _make_serve(
+            {"default_map": {"port": 8000}, "value_source_order": ()}
+        )
+        result = runner.invoke(serve, [], env={"APP_PORT": "9000"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:109: AssertionError
+________________________ test_attribute_stored_as_tuple ________________________
+
+    def test_attribute_stored_as_tuple():
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        ctx = click.Context(cmd)
+>       assert ctx.value_source_order is None
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'value_source_order'
+
+tests/test_feature_value_source_order.py:118: AttributeError
+_________________ test_invalid_container_message[ENVIRONMENT] __________________
+
+value = 'ENVIRONMENT'
+
+    @pytest.mark.parametrize("value", ["ENVIRONMENT", b"x", 5])
+    def test_invalid_container_message(value):
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=value)
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:142: TypeError
+______________________ test_invalid_container_message[x] _______________________
+
+value = b'x'
+
+    @pytest.mark.parametrize("value", ["ENVIRONMENT", b"x", 5])
+    def test_invalid_container_message(value):
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=value)
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:142: TypeError
+______________________ test_invalid_container_message[5] _______________________
+
+value = 5
+
+    @pytest.mark.parametrize("value", ["ENVIRONMENT", b"x", 5])
+    def test_invalid_container_message(value):
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=value)
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:142: TypeError
+_______________________ test_non_member_entry_message[3] _______________________
+
+entry = 3
+
+    @pytest.mark.parametrize("entry", [3, "ENVIRONMENT"])
+    def test_non_member_entry_message(entry):
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(
+                cmd, value_source_order=(ParameterSource.ENVIRONMENT, entry)
+            )
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:155: TypeError
+__________________ test_non_member_entry_message[ENVIRONMENT] __________________
+
+entry = 'ENVIRONMENT'
+
+    @pytest.mark.parametrize("entry", [3, "ENVIRONMENT"])
+    def test_non_member_entry_message(entry):
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(
+                cmd, value_source_order=(ParameterSource.ENVIRONMENT, entry)
+            )
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:155: TypeError
+_________________ test_disallowed_member_message[COMMANDLINE] __________________
+
+name = 'COMMANDLINE'
+
+    @pytest.mark.parametrize("name", ["COMMANDLINE", "PROMPT", "DEFAULT"])
+    def test_disallowed_member_message(name):
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=(ParameterSource[name],))
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:170: TypeError
+____________________ test_disallowed_member_message[PROMPT] ____________________
+
+name = 'PROMPT'
+
+    @pytest.mark.parametrize("name", ["COMMANDLINE", "PROMPT", "DEFAULT"])
+    def test_disallowed_member_message(name):
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=(ParameterSource[name],))
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:170: TypeError
+___________________ test_disallowed_member_message[DEFAULT] ____________________
+
+name = 'DEFAULT'
+
+    @pytest.mark.parametrize("name", ["COMMANDLINE", "PROMPT", "DEFAULT"])
+    def test_disallowed_member_message(name):
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(cmd, value_source_order=(ParameterSource[name],))
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:170: TypeError
+______________________ test_duplicate_and_check_ordering _______________________
+
+    def test_duplicate_and_check_ordering():
+        from click.core import ParameterSource
+    
+        cmd = click.Command("cmd")
+        with pytest.raises(ValueError) as exc_info:
+>           click.Context(
+                cmd,
+                value_source_order=(
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.PROMPT,
+                ),
+            )
+E           TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:182: TypeError
+_____________________ test_inheritance_and_child_override ______________________
+
+runner = <click.testing.CliRunner object at 0xffffb26a97f0>
+
+    def test_inheritance_and_child_override(runner):
+        from click.core import ParameterSource
+    
+        @click.group(
+            context_settings={
+                "default_map": {"a": {"port": 8000}, "b": {"port": 8000}},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--port", type=int, envvar="APP_PORT", default=80)
+        @click.pass_context
+        def a(ctx, port):
+            assert ctx.value_source_order == (
+                ParameterSource.DEFAULT_MAP,
+                ParameterSource.ENVIRONMENT,
+            )
+            click.echo(f"{port} {ctx.get_parameter_source('port').name}")
+    
+        @cli.command(
+            context_settings={
+                "value_source_order": (
+                    ParameterSource.ENVIRONMENT,
+                    ParameterSource.DEFAULT_MAP,
+                )
+            }
+        )
+        @click.option("--port", type=int, envvar="APP_PORT", default=80)
+        @click.pass_context
+        def b(ctx, port):
+            click.echo(f"{port} {ctx.get_parameter_source('port').name}")
+    
+        result = runner.invoke(cli, ["a"], env={"APP_PORT": "9000"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:249: AssertionError
+____________________________ test_main_extra_kwarg _____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffb2699130>
+
+    def test_main_extra_kwarg(monkeypatch):
+        from click.core import ParameterSource
+    
+        @click.command()
+        @click.option("--port", type=int, envvar="APP_PORT", default=80)
+        @click.pass_context
+        def serve(ctx, port):
+            return port, ctx.get_parameter_source("port")
+    
+        monkeypatch.setenv("APP_PORT", "9000")
+>       rv = serve.main(
+            [],
+            standalone_mode=False,
+            default_map={"port": 8000},
+            value_source_order=(ParameterSource.DEFAULT_MAP, ParameterSource.ENVIRONMENT),
+        )
+
+tests/test_feature_value_source_order.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1559: in main
+    with self.make_context(prog_name, args, **extra) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command serve>, info_name = 'python -m pytest', args = [], parent = None
+extra = {'default_map': {'port': 8000}, 'value_source_order': (<ParameterSource.DEFAULT_MAP: 4>, <ParameterSource.ENVIRONMENT: 3>)}
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+src/click/core.py:1361: TypeError
+_________________________ test_argument_respects_order _________________________
+
+runner = <click.testing.CliRunner object at 0xffffb269a270>
+
+    def test_argument_respects_order(runner):
+        from click.core import ParameterSource
+    
+        @click.command(
+            context_settings={
+                "default_map": {"name": lambda: "dm"},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        @click.argument("name", envvar="NAME", required=False, default="d0")
+        @click.pass_context
+        def cli(ctx, name):
+            click.echo(f"{name} {ctx.get_parameter_source('name').name}")
+    
+        result = runner.invoke(cli, [], env={"NAME": "fromenv"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:294: AssertionError
+______________________ test_prompt_with_default_map_first ______________________
+
+runner = <click.testing.CliRunner object at 0xffffb269ade0>
+
+    def test_prompt_with_default_map_first(runner):
+        from click.core import ParameterSource
+    
+        @click.command(
+            context_settings={
+                "default_map": {"name": "dm"},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        @click.option("--name", prompt=True, envvar="NAME", default="d0")
+        def cli(name):
+            click.echo(f"value={name}")
+    
+        result = runner.invoke(cli, [], input="\n", env={"NAME": "fromenv"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:319: AssertionError
+_______________ test_prompt_default_ignores_omitted_default_map ________________
+
+runner = <click.testing.CliRunner object at 0xffffb26983b0>
+
+    def test_prompt_default_ignores_omitted_default_map(runner):
+        from click.core import ParameterSource
+    
+        @click.command(
+            context_settings={
+                "default_map": {"name": "dm"},
+                "value_source_order": (ParameterSource.ENVIRONMENT,),
+            }
+        )
+        @click.option("--name", prompt=True, envvar="NAME", default="d0")
+        def cli(name):
+            click.echo(f"value={name}")
+    
+        result = runner.invoke(cli, [], input="\n")
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:338: AssertionError
+________ test_get_default_call_false_returns_callable_from_default_map _________
+
+    def test_get_default_call_false_returns_callable_from_default_map():
+        from click.core import ParameterSource
+    
+        def factory():
+            return "dm"
+    
+        opt = click.Option(["--name"], default="d0")
+        cmd = click.Command("cmd", params=[opt])
+    
+        ctx = click.Context(cmd, default_map={"name": factory})
+        assert opt.get_default(ctx, call=False) is factory
+        assert opt.get_default(ctx) == "dm"
+    
+>       ctx = click.Context(
+            cmd,
+            default_map={"name": factory},
+            value_source_order=(ParameterSource.DEFAULT_MAP,),
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:361: TypeError
+____________ test_default_map_none_value_counts_before_environment _____________
+
+runner = <click.testing.CliRunner object at 0xffffb269bcb0>
+
+    def test_default_map_none_value_counts_before_environment(runner):
+        from click.core import ParameterSource
+    
+        @click.command(
+            context_settings={
+                "default_map": {"port": None},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        @click.option("--port", type=int, envvar="APP_PORT", default=80)
+        @click.pass_context
+        def serve(ctx, port):
+            click.echo(f"value={port!r}")
+            click.echo(f"source={ctx.get_parameter_source('port').name}")
+    
+        result = runner.invoke(serve, [], env={"APP_PORT": "9000"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:389: AssertionError
+______________ test_get_default_keeps_none_value_from_default_map ______________
+
+    def test_get_default_keeps_none_value_from_default_map():
+        from click.core import ParameterSource
+    
+        opt = click.Option(["--port"], type=int, default=80)
+        cmd = click.Command("cmd", params=[opt])
+    
+        ctx = click.Context(cmd, default_map={"port": None})
+        assert opt.get_default(ctx) is None
+    
+>       ctx = click.Context(
+            cmd,
+            default_map={"port": None},
+            value_source_order=(ParameterSource.DEFAULT_MAP, ParameterSource.ENVIRONMENT),
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'value_source_order'
+
+tests/test_feature_value_source_order.py:403: TypeError
+___________ test_default_map_string_split_for_multi_value_with_order ___________
+
+runner = <click.testing.CliRunner object at 0xffffb269a240>
+
+    def test_default_map_string_split_for_multi_value_with_order(runner):
+        from click.core import ParameterSource
+    
+        @click.command(
+            context_settings={
+                "default_map": {"pair": "a b"},
+                "value_source_order": (
+                    ParameterSource.DEFAULT_MAP,
+                    ParameterSource.ENVIRONMENT,
+                ),
+            }
+        )
+        @click.option("--pair", nargs=2, envvar="PAIR")
+        @click.pass_context
+        def cli(ctx, pair):
+            click.echo(f"{','.join(pair)} {ctx.get_parameter_source('pair').name}")
+    
+        result = runner.invoke(cli, [], env={"PAIR": "x y"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:429: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_value_source_order.py::test_default_map_before_environment_and_commandline_wins
+FAILED tests/test_feature_value_source_order.py::test_environment_omitted_ignores_envvar_and_auto_prefix
+FAILED tests/test_feature_value_source_order.py::test_default_map_omitted_ignored_including_get_default
+FAILED tests/test_feature_value_source_order.py::test_empty_order_uses_parameter_default
+FAILED tests/test_feature_value_source_order.py::test_attribute_stored_as_tuple
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[ENVIRONMENT]
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[x]
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[5]
+FAILED tests/test_feature_value_source_order.py::test_non_member_entry_message[3]
+FAILED tests/test_feature_value_source_order.py::test_non_member_entry_message[ENVIRONMENT]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[COMMANDLINE]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[PROMPT]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[DEFAULT]
+FAILED tests/test_feature_value_source_order.py::test_duplicate_and_check_ordering
+FAILED tests/test_feature_value_source_order.py::test_inheritance_and_child_override
+FAILED tests/test_feature_value_source_order.py::test_main_extra_kwarg - Type...
+FAILED tests/test_feature_value_source_order.py::test_argument_respects_order
+FAILED tests/test_feature_value_source_order.py::test_prompt_with_default_map_first
+FAILED tests/test_feature_value_source_order.py::test_prompt_default_ignores_omitted_default_map
+FAILED tests/test_feature_value_source_order.py::test_get_default_call_false_returns_callable_from_default_map
+FAILED tests/test_feature_value_source_order.py::test_default_map_none_value_counts_before_environment
+FAILED tests/test_feature_value_source_order.py::test_get_default_keeps_none_value_from_default_map
+FAILED tests/test_feature_value_source_order.py::test_default_map_string_split_for_multi_value_with_order
+23 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s

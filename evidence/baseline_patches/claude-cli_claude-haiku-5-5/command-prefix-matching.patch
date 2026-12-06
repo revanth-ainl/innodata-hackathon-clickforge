@@ -1,0 +1,122 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..03dff77 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1683,6 +1683,9 @@ class Group(Command):
+     :param chain: Allow passing more than one subcommand argument. After parsing
+         a command's arguments, if any arguments remain another command will be
+         matched, and so on.
++    :param allow_abbreviations: Allow subcommand names to be given as any
++        unambiguous prefix of a visible subcommand name. An exact match always
++        takes precedence. Hidden commands are never matched by abbreviation.
+     :param result_callback: A function to call after the group's and
+         subcommand's callbacks. The value returned by the subcommand is passed.
+         If ``chain`` is enabled, the value will be a list of values returned by
+@@ -1691,6 +1694,9 @@ class Group(Command):
+         ``chain`` is enabled.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``allow_abbreviations`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1725,6 +1731,7 @@ class Group(Command):
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
++    allow_abbreviations: bool
+     _result_callback: t.Callable[..., t.Any] | None
+ 
+     def __init__(
+@@ -1738,6 +1745,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_abbreviations: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1771,6 +1779,8 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        #: Whether unambiguous prefixes of subcommand names are accepted.
++        self.allow_abbreviations = allow_abbreviations
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -2085,10 +2095,48 @@ class Group(Command):
+                     rv.append(sub_ctx.command.invoke(sub_ctx))
+             return _process_result(rv)
+ 
++    def _resolve_abbreviation(
++        self, ctx: Context, token: str
++    ) -> tuple[str | None, Command | None]:
++        """Resolve ``token`` as an unambiguous prefix of a visible subcommand
++        name. Used when :attr:`allow_abbreviations` is enabled.
++
++        :meta private:
++        """
++        if not token or _split_opt(token)[0]:
++            return None, None
++
++        candidates: set[str] = set()
++
++        for name in self.list_commands(ctx):
++            if not name.startswith(token):
++                continue
++
++            command = self.get_command(ctx, name)
++
++            if command is not None and not command.hidden:
++                candidates.add(name)
++
++        if not candidates:
++            return None, None
++
++        if len(candidates) > 1:
++            names = ", ".join(f"'{name}'" for name in sorted(candidates))
++            raise UsageError(
++                _("Ambiguous command '{token}': could be {names}").format(
++                    token=token, names=names
++                ),
++                ctx=ctx,
++            )
++
++        name = next(iter(candidates))
++        return name, self.get_command(ctx, name)
++
+     def resolve_command(
+         self, ctx: Context, args: list[str]
+     ) -> tuple[str | None, Command | None, list[str]]:
+         cmd_name = make_str(args[0])
++        original_cmd_name = cmd_name
+ 
+         # Get the command
+         cmd = self.get_command(ctx, cmd_name)
+@@ -2099,6 +2147,23 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # If still not found, try unambiguous prefix matching if enabled.
++        if cmd is None and self.allow_abbreviations:
++            if ctx.resilient_parsing:
++                try:
++                    cmd_name, cmd = self._resolve_abbreviation(
++                        ctx, cmd_name if ctx.token_normalize_func is not None
++                        else original_cmd_name
++                    )
++                except UsageError:
++                    cmd_name, cmd = None, None
++            else:
++                cmd_name, cmd = self._resolve_abbreviation(
++                    ctx,
++                    cmd_name if ctx.token_normalize_func is not None
++                    else original_cmd_name,
++                )
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like

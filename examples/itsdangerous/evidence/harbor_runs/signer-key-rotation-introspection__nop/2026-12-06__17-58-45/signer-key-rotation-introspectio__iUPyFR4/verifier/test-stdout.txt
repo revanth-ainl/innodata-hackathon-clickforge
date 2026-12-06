@@ -1,0 +1,41 @@
+        from itsdangerous import TimestampSigner
+    
+        old = TimestampSigner("old-key")
+        rotated = TimestampSigner(["old-key", "new-key"])
+        with freeze_time("2020-01-01 00:00:00"):
+            stale = old.sign("hello")
+            fresh = rotated.sign("hello")
+    
+        with freeze_time("2030-01-01 00:00:00"):
+>           value, idx = rotated.unsign_with_key_index(stale)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'TimestampSigner' object has no attribute 'unsign_with_key_index'
+
+tests/test_feature_signer_key_rotation_introspection.py:162: AttributeError
+________________ test_new_methods_have_versionadded_docstrings _________________
+
+    def test_new_methods_have_versionadded_docstrings():
+        signer_cls = itsdangerous.Signer
+        for name in ("unsign_with_key_index", "needs_rotation"):
+>           method = getattr(signer_cls, name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: type object 'Signer' has no attribute 'unsign_with_key_index'
+
+tests/test_feature_signer_key_rotation_introspection.py:177: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_unsign_with_key_index_reports_old_key
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_unsign_with_key_index_reports_newest_key
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_middle_key_of_three
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_duplicate_keys_report_highest_index
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_single_key_index_zero_and_no_rotation
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_needs_rotation_true_for_old_false_for_new
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_accepts_str_and_bytes
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_no_separator_error_message
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_no_separator_custom_sep_message
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_bad_signature_message_and_payload
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_invalid_base64_signature_counts_as_no_match
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_splits_on_last_separator
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_timestamp_signer_inherits_without_timestamp_check
+FAILED tests/test_feature_signer_key_rotation_introspection.py::test_new_methods_have_versionadded_docstrings
+14 failed, 297 passed in 0.48s
+[clickforge] feature tests 0/14 passing, regression failures 0/297 -> reward 0.0000

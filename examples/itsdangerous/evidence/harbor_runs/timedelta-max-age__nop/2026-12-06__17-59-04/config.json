@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/timedelta-max-age__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/timedelta-max-age"
+        }
+    ]
+}

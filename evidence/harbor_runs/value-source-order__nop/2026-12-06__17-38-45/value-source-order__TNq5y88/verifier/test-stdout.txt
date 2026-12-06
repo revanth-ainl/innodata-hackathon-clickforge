@@ -1,0 +1,41 @@
+                ),
+            }
+        )
+        @click.option("--pair", nargs=2, envvar="PAIR")
+        @click.pass_context
+        def cli(ctx, pair):
+            click.echo(f"{','.join(pair)} {ctx.get_parameter_source('pair').name}")
+    
+        result = runner.invoke(cli, [], env={"PAIR": "x y"})
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'value_source_order'")>.exit_code
+
+tests/test_feature_value_source_order.py:429: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_value_source_order.py::test_default_map_before_environment_and_commandline_wins
+FAILED tests/test_feature_value_source_order.py::test_environment_omitted_ignores_envvar_and_auto_prefix
+FAILED tests/test_feature_value_source_order.py::test_default_map_omitted_ignored_including_get_default
+FAILED tests/test_feature_value_source_order.py::test_empty_order_uses_parameter_default
+FAILED tests/test_feature_value_source_order.py::test_attribute_stored_as_tuple
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[ENVIRONMENT]
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[x]
+FAILED tests/test_feature_value_source_order.py::test_invalid_container_message[5]
+FAILED tests/test_feature_value_source_order.py::test_non_member_entry_message[3]
+FAILED tests/test_feature_value_source_order.py::test_non_member_entry_message[ENVIRONMENT]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[COMMANDLINE]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[PROMPT]
+FAILED tests/test_feature_value_source_order.py::test_disallowed_member_message[DEFAULT]
+FAILED tests/test_feature_value_source_order.py::test_duplicate_and_check_ordering
+FAILED tests/test_feature_value_source_order.py::test_inheritance_and_child_override
+FAILED tests/test_feature_value_source_order.py::test_main_extra_kwarg - Type...
+FAILED tests/test_feature_value_source_order.py::test_argument_respects_order
+FAILED tests/test_feature_value_source_order.py::test_prompt_with_default_map_first
+FAILED tests/test_feature_value_source_order.py::test_prompt_default_ignores_omitted_default_map
+FAILED tests/test_feature_value_source_order.py::test_get_default_call_false_returns_callable_from_default_map
+FAILED tests/test_feature_value_source_order.py::test_default_map_none_value_counts_before_environment
+FAILED tests/test_feature_value_source_order.py::test_get_default_keeps_none_value_from_default_map
+FAILED tests/test_feature_value_source_order.py::test_default_map_string_split_for_multi_value_with_order
+23 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s
+[clickforge] feature tests 0/23 passing, regression failures 0/2434 -> reward 0.0000

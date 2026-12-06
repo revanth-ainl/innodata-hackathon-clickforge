@@ -1,0 +1,31 @@
+schema_version = "1.4"
+
+[task]
+name = "clickforge/duration-param-type"
+version = "1.0.0"
+description = "New click.Duration parameter type that parses \"1h30m\"-style strings into timedelta"
+keywords = ["click", "python", "feature", "param-types"]
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repository_name = "pallets/click"
+base_release = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+task_type = "feature"
+category = "param-types"
+difficulty = "medium"
+generator = "clickforge"
+generator_model = "claude-cli:claude-opus-5-5"
+created_at = "2026-12-06T11:57:47Z"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/timedelta-max-age"
+    },
+    "trial_name": "timedelta-max-age__T2j8xNj",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/timedelta-max-age__nop/2026-12-06__17-59-04",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a82cace4-4732-434d-884c-38c3bf2afe4a"
+}

@@ -1,0 +1,187 @@
+diff --git a/src/itsdangerous/serializer.py b/src/itsdangerous/serializer.py
+index 5ddf387..2cb28df 100644
+--- a/src/itsdangerous/serializer.py
++++ b/src/itsdangerous/serializer.py
+@@ -72,6 +72,15 @@ class Serializer(t.Generic[_TSerialized]):
+         of ``signer_kwargs``, a ``Signer`` class, or a tuple of
+         ``(signer, signer_kwargs)``. Defaults to
+         :attr:`default_fallback_signers`.
++    :param max_payload_size: The maximum size, in bytes, of a payload
++        passed to the data serializer when loading. Compressed payloads
++        are checked while decompressing. Payloads that are larger raise
++        :exc:`.BadPayload`. Must be a positive integer, or ``None`` for
++        no limit. Defaults to :attr:`default_max_payload_size`.
++
++    .. versionchanged:: 2.3
++        Added the ``max_payload_size`` parameter and
++        ``default_max_payload_size`` attribute.
+ 
+     .. versionchanged:: 2.0
+         Added support for key rotation by passing a list to
+@@ -105,6 +114,10 @@ class Serializer(t.Generic[_TSerialized]):
+         dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+     ] = []
+ 
++    #: The default maximum size, in bytes, of a payload passed to the data
++    #: serializer when loading. ``None`` means unlimited.
++    default_max_payload_size: int | None = None
++
+     # Serializer[str] if no data serializer is provided, or if it returns str.
+     @t.overload
+     def __init__(
+@@ -119,6 +132,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ): ...
+ 
+     # Serializer[bytes] with a bytes data serializer positional argument.
+@@ -135,6 +149,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ): ...
+ 
+     # Serializer[bytes] with a bytes data serializer keyword argument.
+@@ -152,6 +167,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ): ...
+ 
+     # Fall back with a positional argument. If the strict signature of
+@@ -170,6 +186,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ): ...
+ 
+     # Fall back with a keyword argument.
+@@ -187,6 +204,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ): ...
+ 
+     def __init__(
+@@ -201,6 +219,7 @@ class Serializer(t.Generic[_TSerialized]):
+             dict[str, t.Any] | tuple[type[Signer], dict[str, t.Any]] | type[Signer]
+         ]
+         | None = None,
++        max_payload_size: int | None = None,
+     ):
+         #: The list of secret keys to try for verifying signatures, from
+         #: oldest to newest. The newest (last) key is used for signing.
+@@ -235,6 +254,31 @@ class Serializer(t.Generic[_TSerialized]):
+         ] = fallback_signers
+         self.serializer_kwargs: dict[str, t.Any] = serializer_kwargs or {}
+ 
++        if max_payload_size is None:
++            max_payload_size = self.default_max_payload_size
++
++        if max_payload_size is not None and (
++            isinstance(max_payload_size, bool)
++            or not isinstance(max_payload_size, int)
++            or max_payload_size <= 0
++        ):
++            raise ValueError("max_payload_size must be a positive integer or None.")
++
++        #: The maximum size, in bytes, of a payload passed to the data
++        #: serializer when loading. ``None`` means unlimited.
++        self.max_payload_size: int | None = max_payload_size
++
++    def _payload_too_large(self) -> BadPayload:
++        """Create the error raised when a payload exceeds
++        :attr:`max_payload_size`.
++        """
++        err = BadPayload(
++            f"Payload exceeds the maximum allowed size of"
++            f" {self.max_payload_size} bytes."
++        )
++        err._itsdangerous_too_large = True  # type: ignore[attr-defined]
++        return err
++
+     @property
+     def secret_key(self) -> bytes:
+         """The newest (last) entry in the :attr:`secret_keys` list. This
+@@ -258,6 +302,9 @@ class Serializer(t.Generic[_TSerialized]):
+             use_serializer = serializer
+             is_text = is_text_serializer(serializer)
+ 
++        if self.max_payload_size is not None and len(payload) > self.max_payload_size:
++            raise self._payload_too_large()
++
+         try:
+             if is_text:
+                 return use_serializer.loads(payload.decode("utf-8"))  # type: ignore[arg-type]
+@@ -381,6 +428,11 @@ class Serializer(t.Generic[_TSerialized]):
+ 
+         try:
+             return True, self.loads(s, salt=salt, **load_kwargs)
++        except BadPayload as e:
++            if getattr(e, "_itsdangerous_too_large", False):
++                return False, None
++
++            raise
+         except BadSignature as e:
+             if e.payload is None:
+                 return False, None
+diff --git a/src/itsdangerous/url_safe.py b/src/itsdangerous/url_safe.py
+index 56a0793..5fc971d 100644
+--- a/src/itsdangerous/url_safe.py
++++ b/src/itsdangerous/url_safe.py
+@@ -41,15 +41,48 @@ class URLSafeSerializerMixin(Serializer[str]):
+                 original_error=e,
+             ) from e
+ 
++        max_size = self.max_payload_size
++
++        if max_size is None:
++            if decompress:
++                try:
++                    json = zlib.decompress(json)
++                except Exception as e:
++                    raise BadPayload(
++                        "Could not zlib decompress the payload before decoding"
++                        " the payload",
++                        original_error=e,
++                    ) from e
++
++            return super().load_payload(json, *args, **kwargs)
++
++        if len(json) > max_size:
++            raise self._payload_too_large()
++
+         if decompress:
++            decompressor = zlib.decompressobj()
++
+             try:
+-                json = zlib.decompress(json)
++                data = decompressor.decompress(json, max_size + 1)
++
++                if len(data) > max_size or decompressor.unconsumed_tail:
++                    raise self._payload_too_large()
++
++                if not decompressor.eof:
++                    raise zlib.error(
++                        "Error -5 while decompressing data:"
++                        " incomplete or truncated stream"
++                    )
++            except BadPayload:
++                raise
+             except Exception as e:
+                 raise BadPayload(
+                     "Could not zlib decompress the payload before decoding the payload",
+                     original_error=e,
+                 ) from e
+ 
++            json = data
++
+         return super().load_payload(json, *args, **kwargs)
+ 
+     def dump_payload(self, obj: t.Any) -> bytes:

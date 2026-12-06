@@ -1,0 +1,31 @@
+schema_version = "1.4"
+
+[task]
+name = "clickforge/timedelta-max-age"
+version = "1.0.0"
+description = "Accept datetime.timedelta for max_age in TimestampSigner and TimedSerializer"
+keywords = ["itsdangerous", "python", "feature", "timestamps"]
+
+[metadata]
+repository = "https://github.com/pallets/itsdangerous"
+repository_name = "pallets/itsdangerous"
+base_release = "2.2.0"
+base_commit = "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+license = "BSD-3-Clause"
+task_type = "feature"
+category = "timestamps"
+difficulty = "easy"
+generator = "clickforge"
+generator_model = "claude-cli:claude-opus-5-5"
+created_at = "2026-12-06T12:27:46Z"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,65 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..43370da 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1295,16 +1295,27 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        opts: list[tuple[str, str]] = []
++        sections: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None:
++                continue
++            if param.help_section is None:
+                 opts.append(rv)
++            else:
++                sections.setdefault(param.help_section, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for section_name, records in sections.items():
++            with formatter.section(section_name):
++                formatter.write_dl(records)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2255,6 +2266,12 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param help_section: name of the section heading under which the parameter
++        is listed in the help output. ``None`` uses the default "Options"
++        section.
++
++    .. versionchanged:: 8.5.1
++        Added the ``help_section`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2341,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    help_section: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,7 +2370,9 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        help_section: str | None = None,
+     ) -> None:
++        self.help_section = help_section
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )

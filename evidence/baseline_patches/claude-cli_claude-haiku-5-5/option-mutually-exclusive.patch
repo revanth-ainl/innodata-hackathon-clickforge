@@ -1,0 +1,171 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..40ac73a 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -34,6 +34,7 @@ from .exceptions import BadParameter as BadParameter
+ from .exceptions import ClickException as ClickException
+ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
++from .exceptions import MutuallyExclusiveError as MutuallyExclusiveError
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a41e9c1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -28,6 +28,7 @@ from .exceptions import BadParameter
+ from .exceptions import ClickException
+ from .exceptions import Exit
+ from .exceptions import MissingParameter
++from .exceptions import MutuallyExclusiveError
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+@@ -510,6 +511,24 @@ class Context:
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
++
++        for param in command.params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in param.mutually_exclusive:
++                if other_name == param.name:
++                    raise TypeError(
++                        f"Option {param.get_error_hint(None)} cannot be mutually"
++                        " exclusive with itself."
++                    )
++
++                if not any(p.name == other_name for p in command.params):
++                    raise TypeError(
++                        f"Option {param.get_error_hint(None)} declares"
++                        f" 'mutually_exclusive' with unknown parameter"
++                        f" {other_name!r}."
++                    )
+         # Tracks whether the option that currently owns each parameter slot in
+         # :attr:`params` had its ``default`` set explicitly by the user. Used to
+         # tie-break feature-switch groups where multiple options share a parameter name
+@@ -1364,6 +1383,36 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        """Raise :exc:`MutuallyExclusiveError` for the first explicitly used
++        pair of parameters that declare each other as mutually exclusive.
++
++        :meta private:
++        """
++        if ctx.resilient_parsing:
++            return
++
++        explicit_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++        )
++
++        for param in self.get_params(ctx):
++            if not isinstance(param, Option) or not param.mutually_exclusive:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in explicit_sources:
++                continue
++
++            for other_name in param.mutually_exclusive:
++                if ctx.get_parameter_source(other_name) not in explicit_sources:
++                    continue
++
++                other = next(
++                    p for p in self.get_params(ctx) if p.name == other_name
++                )
++                raise MutuallyExclusiveError(param, other, ctx)
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1384,6 +1433,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_mutually_exclusive(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2979,6 +3030,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutually_exclusive: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3051,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        *,
++        mutually_exclusive: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3064,18 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if isinstance(mutually_exclusive, str):
++            raise TypeError(
++                "'mutually_exclusive' must be a sequence of parameter names, not a"
++                " string."
++            )
++
++        #: Names of other parameters of the same command that cannot be
++        #: explicitly used together with this option.
++        self.mutually_exclusive: tuple[str, ...] = tuple(
++            dict.fromkeys(mutually_exclusive or ())
++        )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..be3f80e 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -329,6 +329,35 @@ class BadArgumentUsage(UsageError):
+     """
+ 
+ 
++class MutuallyExclusiveError(UsageError):
++    """Raised if two parameters that declare each other as mutually
++    exclusive are both explicitly used on the command line or environment.
++
++    :param param: the parameter that declared the constraint.
++    :param other: the conflicting parameter.
++    :param ctx: the context the error occurred in.
++
++    .. versionadded:: 8.5.1
++    """
++
++    param: Parameter
++    other: Parameter
++
++    def __init__(
++        self, param: Parameter, other: Parameter, ctx: Context | None = None
++    ) -> None:
++        self.param = param
++        self.other = other
++        super().__init__(self._build_message(ctx), ctx)
++
++    def _build_message(self, ctx: Context | None) -> str:
++        param_hint = self.param.get_error_hint(ctx)
++        other_hint = self.other.get_error_hint(ctx)
++        return (
++            f"Option {param_hint} cannot be used together with {other_hint}."
++        )
++
++
+ class NoArgsIsHelpError(UsageError):
+     ctx: Context
+ 

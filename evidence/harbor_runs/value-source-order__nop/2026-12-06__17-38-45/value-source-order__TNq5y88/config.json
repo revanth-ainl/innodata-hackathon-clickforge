@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/value-source-order"
+    },
+    "trial_name": "value-source-order__TNq5y88",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/value-source-order__nop/2026-12-06__17-38-45",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3036c8a7-bb3a-4cd4-9aa9-978ab790a72f"
+}

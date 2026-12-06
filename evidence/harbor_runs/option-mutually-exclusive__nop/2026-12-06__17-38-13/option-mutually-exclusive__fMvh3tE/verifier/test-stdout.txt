@@ -1,0 +1,41 @@
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_option_mutually_exclusive.py::test_attribute_normalization
+FAILED tests/test_feature_option_mutually_exclusive.py::test_plain_string_rejected
+FAILED tests/test_feature_option_mutually_exclusive.py::test_basic_conflict_both_orders
+FAILED tests/test_feature_option_mutually_exclusive.py::test_defaults_default_map_and_prompt_do_not_count
+FAILED tests/test_feature_option_mutually_exclusive.py::test_envvar_and_value_equal_to_default_count
+FAILED tests/test_feature_option_mutually_exclusive.py::test_false_side_of_bool_flag_counts
+FAILED tests/test_feature_option_mutually_exclusive.py::test_deterministic_reporting_order
+FAILED tests/test_feature_option_mutually_exclusive.py::test_argument_target_and_multi_spelling_hint
+FAILED tests/test_feature_option_mutually_exclusive.py::test_required_argument_target_hint
+FAILED tests/test_feature_option_mutually_exclusive.py::test_exception_class_and_propagation
+FAILED tests/test_feature_option_mutually_exclusive.py::test_validation_unknown_and_self
+FAILED tests/test_feature_option_mutually_exclusive.py::test_resilient_parsing_skips_check
+FAILED tests/test_feature_option_mutually_exclusive.py::test_check_timing_and_precedence
+FAILED tests/test_feature_option_mutually_exclusive.py::test_group_and_subcommand_scope
+FAILED tests/test_feature_option_mutually_exclusive.py::test_context_invoke_skips_check
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.09s
+[clickforge] feature tests 0/15 passing, regression failures 0/2434 -> reward 0.0000

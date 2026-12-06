@@ -1,0 +1,19 @@
+[
+  "tests/test_feature_timedelta_max_age.py::test_hook_normalizes_values",
+  "tests/test_feature_timedelta_max_age.py::test_negative_int_raises_value_error",
+  "tests/test_feature_timedelta_max_age.py::test_negative_timedelta_judged_before_truncation",
+  "tests/test_feature_timedelta_max_age.py::test_normalization_happens_before_signature_check",
+  "tests/test_feature_timedelta_max_age.py::test_overridden_hook_sets_effective_limit",
+  "tests/test_feature_timedelta_max_age.py::test_serializer_loads_accepts_timedelta",
+  "tests/test_feature_timedelta_max_age.py::test_serializer_loads_invalid_max_age_not_converted",
+  "tests/test_feature_timedelta_max_age.py::test_serializer_loads_unsafe_timedelta_and_invalid",
+  "tests/test_feature_timedelta_max_age.py::test_timedelta_fraction_truncated_for_expiry",
+  "tests/test_feature_timedelta_max_age.py::test_unsign_accepts_timedelta_within_window",
+  "tests/test_feature_timedelta_max_age.py::test_unsign_timedelta_expired_message_uses_integer_seconds",
+  "tests/test_feature_timedelta_max_age.py::test_validate_propagates_invalid_max_age",
+  "tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[1.5-float]",
+  "tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[10-str]",
+  "tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[False-bool]",
+  "tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[True-bool]",
+  "tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[value4-Decimal]"
+]

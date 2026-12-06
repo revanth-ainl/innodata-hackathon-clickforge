@@ -1,0 +1,17 @@
+[
+  "tests/test_feature_option_help_sections.py::test_alignment_computed_per_section",
+  "tests/test_feature_option_help_sections.py::test_argument_help_section_does_not_create_heading",
+  "tests/test_feature_option_help_sections.py::test_argument_stores_help_section_attribute",
+  "tests/test_feature_option_help_sections.py::test_default_section_first_even_if_declared_later",
+  "tests/test_feature_option_help_sections.py::test_group_sections_then_commands",
+  "tests/test_feature_option_help_sections.py::test_help_option_alone_in_options_when_all_named",
+  "tests/test_feature_option_help_sections.py::test_help_section_attribute_on_custom_help_option_names",
+  "tests/test_feature_option_help_sections.py::test_no_options_heading_without_default_records",
+  "tests/test_feature_option_help_sections.py::test_option_stores_help_section_attribute",
+  "tests/test_feature_option_help_sections.py::test_parsing_unaffected_by_help_section",
+  "tests/test_feature_option_help_sections.py::test_preconfigured_decorators_accept_help_section",
+  "tests/test_feature_option_help_sections.py::test_section_names_case_sensitive",
+  "tests/test_feature_option_help_sections.py::test_section_order_by_first_visible_option",
+  "tests/test_feature_option_help_sections.py::test_spec_example_sections_and_hidden",
+  "tests/test_feature_option_help_sections.py::test_to_info_dict_unchanged"
+]

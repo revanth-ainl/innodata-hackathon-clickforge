@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/duration-param-type"
+    },
+    "trial_name": "duration-param-type__Kq8FqZZ",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/duration-param-type__nop/2026-12-06__17-37-05",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1b02fe3c-ac5a-456e-9c8e-0b87b70efd6c"
+}

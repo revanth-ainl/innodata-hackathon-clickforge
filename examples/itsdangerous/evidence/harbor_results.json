@@ -1,0 +1,62 @@
+[
+  {
+    "task": "max-payload-size-guard",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/max-payload-size-guard -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/max-payload-size-guard__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 11.2
+  },
+  {
+    "task": "max-payload-size-guard",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/max-payload-size-guard -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/max-payload-size-guard__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 9.7
+  },
+  {
+    "task": "signer-key-rotation-introspection",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/signer-key-rotation-introspection -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/signer-key-rotation-introspection__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 9.7
+  },
+  {
+    "task": "signer-key-rotation-introspection",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/signer-key-rotation-introspection -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/signer-key-rotation-introspection__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 9.7
+  },
+  {
+    "task": "timedelta-max-age",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/timedelta-max-age -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/timedelta-max-age__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 9.3
+  },
+  {
+    "task": "timedelta-max-age",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/timedelta-max-age -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/timedelta-max-age__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 9.5
+  }
+]

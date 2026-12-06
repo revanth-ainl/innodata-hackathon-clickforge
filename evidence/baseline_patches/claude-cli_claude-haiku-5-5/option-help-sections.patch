@@ -1,0 +1,81 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..06aeb8e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,16 +1294,33 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
+-        opts = []
++        """Writes all the options into the formatter if they exist.
++
++        Options are grouped by :attr:`Parameter.help_section`. The default
++        section is rendered first under "Options", followed by the named
++        sections in the order their first visible option was declared.
++
++        .. versionchanged:: 8.5.1
++            Options with a ``help_section`` are rendered under their own
++            headings.
++        """
++        sections: dict[str | None, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++                sections.setdefault(param.help_section, []).append(rv)
+ 
+-        if opts:
++        if sections.get(None):
+             with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++                formatter.write_dl(sections[None])
++
++        for section_name, section_opts in sections.items():
++            if section_name is None or not section_opts:
++                continue
++
++            with formatter.section(section_name):
++                formatter.write_dl(section_opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+@@ -2255,6 +2272,13 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param help_section: the name of the help page section this parameter is
++        listed under. Options without a section are listed under "Options".
++        Options sharing a section name are grouped under that heading in the
++        help output.
++
++    .. versionchanged:: 8.5.1
++        Added the ``help_section`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2348,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    help_section: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2377,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        help_section: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2391,6 +2417,7 @@ class Parameter(ABC):
+             help = f"{help} {label}" if help else label
+ 
+         self.help = help
++        self.help_section = help_section
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:

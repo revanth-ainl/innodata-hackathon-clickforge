@@ -1,0 +1,41 @@
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffffb405c1a0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_hidden_commands_not_candidates_via_resolve_command.<locals>.cli at 0xffffb37f6c00>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1743: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_command_prefix_matching.py::test_attribute_default_and_opt_in
+FAILED tests/test_feature_command_prefix_matching.py::test_unique_prefix_resolves_to_canonical_name
+FAILED tests/test_feature_command_prefix_matching.py::test_ambiguous_prefix_error_message
+FAILED tests/test_feature_command_prefix_matching.py::test_exact_match_wins_over_prefix
+FAILED tests/test_feature_command_prefix_matching.py::test_hidden_commands_excluded_from_prefix_matching
+FAILED tests/test_feature_command_prefix_matching.py::test_option_like_and_empty_tokens_not_prefix_matched
+FAILED tests/test_feature_command_prefix_matching.py::test_resilient_parsing_ambiguous_does_not_raise
+FAILED tests/test_feature_command_prefix_matching.py::test_chain_mode_resolves_each_token
+FAILED tests/test_feature_command_prefix_matching.py::test_nested_groups_do_not_inherit_setting
+FAILED tests/test_feature_command_prefix_matching.py::test_command_collection_uses_all_sources
+FAILED tests/test_feature_command_prefix_matching.py::test_token_normalize_func_with_prefix_and_raw_token_in_error
+FAILED tests/test_feature_command_prefix_matching.py::test_invoked_subcommand_and_default_map_use_canonical_name
+FAILED tests/test_feature_command_prefix_matching.py::test_auto_envvar_prefix_uses_canonical_name
+FAILED tests/test_feature_command_prefix_matching.py::test_listed_names_without_command_are_not_candidates
+FAILED tests/test_feature_command_prefix_matching.py::test_hidden_commands_not_candidates_via_resolve_command
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.03s
+[clickforge] feature tests 0/15 passing, regression failures 0/2434 -> reward 0.0000

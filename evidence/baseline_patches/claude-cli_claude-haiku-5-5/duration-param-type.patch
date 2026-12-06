@@ -1,0 +1,215 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b9b7366 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,184 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++_DURATION_UNITS: t.Final[tuple[str, ...]] = ("w", "d", "h", "m", "s", "ms")
++_DURATION_UNIT_KWARGS: t.Final[dict[str, str]] = {
++    "w": "weeks",
++    "d": "days",
++    "h": "hours",
++    "m": "minutes",
++    "s": "seconds",
++    "ms": "milliseconds",
++}
++_DURATION_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
++_DURATION_SEGMENTS_RE = re.compile(r"(?:[0-9]+(?:\.[0-9]+)?[a-zA-Z]+)+")
++_DURATION_SEGMENT_RE = re.compile(r"([0-9]+(?:\.[0-9]+)?)([a-zA-Z]+)")
++
++
++class DurationInfoDict(ParamTypeInfoDict):
++    default_unit: str | None
++    min: timedelta | None
++    max: timedelta | None
++
++
++class Duration(ParamType[timedelta]):
++    """Convert a human-friendly duration string such as ``"2h"``,
++    ``"1h30m"`` or ``"1.5d"`` into a :class:`datetime.timedelta`.
++
++    Units are ``w``, ``d``, ``h``, ``m``, ``s`` and ``ms``. Each unit may
++    appear at most once and must be in descending order. A bare number is
++    interpreted in ``default_unit``, or rejected if it is ``None``.
++
++    :param default_unit: The unit applied to a bare number. ``None``
++        rejects bare numbers.
++    :param min: Inclusive lower bound, or ``None`` for no lower bound.
++    :param max: Inclusive upper bound, or ``None`` for no upper bound.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "duration"
++
++    default_unit: str | None
++    min: timedelta | None
++    max: timedelta | None
++
++    def __init__(
++        self,
++        default_unit: str | None = "s",
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++    ) -> None:
++        if default_unit is not None and default_unit not in _DURATION_UNITS:
++            raise ValueError(
++                f"Invalid default_unit {default_unit!r}. Valid units are: w, d, h, m, s, ms."
++            )
++
++        self.default_unit = default_unit
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "default_unit": self.default_unit,
++            "min": self.min,
++            "max": self.max,
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "DURATION"
++
++    def _describe_range(self) -> str:
++        """Describe the bounds for the range error message."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def _parse(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        text = (value if isinstance(value, str) else str(value)).strip()
++        invalid = _("{value!r} is not a valid duration.").format(value=value)
++
++        if not text:
++            self.fail(invalid, param, ctx)
++
++        segments: list[tuple[str, str]]
++
++        if _DURATION_NUMBER_RE.fullmatch(text):
++            if self.default_unit is None:
++                self.fail(
++                    _(
++                        "{value!r} is not a valid duration: a unit is required."
++                    ).format(value=value),
++                    param,
++                    ctx,
++                )
++
++            segments = [(text, self.default_unit)]
++        elif _DURATION_SEGMENTS_RE.fullmatch(text):
++            segments = _DURATION_SEGMENT_RE.findall(text)
++        else:
++            self.fail(invalid, param, ctx)
++
++        total = timedelta()
++        seen: set[str] = set()
++        last_index = -1
++
++        try:
++            for number, token in segments:
++                unit = token.lower()
++
++                if unit not in _DURATION_UNITS:
++                    self.fail(
++                        _(
++                            "{value!r} is not a valid duration: unknown unit {unit!r}."
++                            " Valid units are: w, d, h, m, s, ms."
++                        ).format(value=value, unit=token),
++                        param,
++                        ctx,
++                    )
++
++                if unit in seen:
++                    self.fail(
++                        _(
++                            "{value!r} is not a valid duration: unit {unit!r} is used"
++                            " more than once."
++                        ).format(value=value, unit=unit),
++                        param,
++                        ctx,
++                    )
++
++                index = _DURATION_UNITS.index(unit)
++
++                if index <= last_index:
++                    self.fail(
++                        _(
++                            "{value!r} is not a valid duration: units must be in"
++                            " descending order (w, d, h, m, s, ms)."
++                        ).format(value=value),
++                        param,
++                        ctx,
++                    )
++
++                seen.add(unit)
++                last_index = index
++                total += timedelta(**{_DURATION_UNIT_KWARGS[unit]: float(number)})
++        except OverflowError:
++            self.fail(invalid, param, ctx)
++
++        return total
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            rv = value
++        else:
++            rv = self._parse(value, param, ctx)
++
++        if (self.min is not None and rv < self.min) or (
++            self.max is not None and rv > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

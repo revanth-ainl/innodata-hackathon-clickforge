@@ -169,6 +169,12 @@ def cmd_harbor(args) -> None:
     path.write_text(json.dumps(sorted(merged, key=lambda r: (r["task"], r["agent"])), indent=2))
 
 
+def cmd_baseline(args) -> None:
+    from .baseline import run_baseline
+    models = [m.strip() for m in args.models.split(",") if m.strip()]
+    run_baseline(_task_dirs(args.tasks), models, args.provider, args.jobs)
+
+
 def cmd_report(_args) -> None:
     from .report import write_summary
     path = write_summary()
@@ -221,6 +227,13 @@ def main(argv: list[str] | None = None) -> None:
     hard.add_argument("--model")
     hard.add_argument("--jobs", type=int, default=3)
     hard.set_defaults(func=cmd_harden)
+
+    base = sub.add_parser("baseline", help="score single-shot models on the tasks")
+    base.add_argument("tasks", nargs="*")
+    base.add_argument("--models", default="claude-haiku-5-5,claude-sonnet-5-5")
+    base.add_argument("--provider")
+    base.add_argument("--jobs", type=int, default=4)
+    base.set_defaults(func=cmd_baseline)
 
     sub.add_parser("report").set_defaults(func=cmd_report)
 

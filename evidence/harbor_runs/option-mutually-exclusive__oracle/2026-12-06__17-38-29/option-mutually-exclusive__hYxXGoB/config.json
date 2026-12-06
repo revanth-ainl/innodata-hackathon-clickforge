@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-mutually-exclusive"
+    },
+    "trial_name": "option-mutually-exclusive__hYxXGoB",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-mutually-exclusive__oracle/2026-12-06__17-38-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a47ef26f-7d40-4655-97b8-31c5b195351a"
+}

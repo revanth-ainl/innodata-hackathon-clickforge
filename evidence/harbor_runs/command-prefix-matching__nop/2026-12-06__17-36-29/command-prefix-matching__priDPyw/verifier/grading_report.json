@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 15,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_command_prefix_matching.py::test_ambiguous_prefix_error_message",
+      "tests/test_feature_command_prefix_matching.py::test_attribute_default_and_opt_in",
+      "tests/test_feature_command_prefix_matching.py::test_auto_envvar_prefix_uses_canonical_name",
+      "tests/test_feature_command_prefix_matching.py::test_chain_mode_resolves_each_token",
+      "tests/test_feature_command_prefix_matching.py::test_command_collection_uses_all_sources",
+      "tests/test_feature_command_prefix_matching.py::test_exact_match_wins_over_prefix",
+      "tests/test_feature_command_prefix_matching.py::test_hidden_commands_excluded_from_prefix_matching",
+      "tests/test_feature_command_prefix_matching.py::test_hidden_commands_not_candidates_via_resolve_command",
+      "tests/test_feature_command_prefix_matching.py::test_invoked_subcommand_and_default_map_use_canonical_name",
+      "tests/test_feature_command_prefix_matching.py::test_listed_names_without_command_are_not_candidates",
+      "tests/test_feature_command_prefix_matching.py::test_nested_groups_do_not_inherit_setting",
+      "tests/test_feature_command_prefix_matching.py::test_option_like_and_empty_tokens_not_prefix_matched",
+      "tests/test_feature_command_prefix_matching.py::test_resilient_parsing_ambiguous_does_not_raise",
+      "tests/test_feature_command_prefix_matching.py::test_token_normalize_func_with_prefix_and_raw_token_in_error",
+      "tests/test_feature_command_prefix_matching.py::test_unique_prefix_resolves_to_canonical_name"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": []
+  }
+}

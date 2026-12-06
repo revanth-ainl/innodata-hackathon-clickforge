@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/command-prefix-matching"
+    },
+    "trial_name": "command-prefix-matching__yCp7ymJ",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matching__oracle/2026-12-06__17-36-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aa580112-85c1-4e32-a5ab-fa311d6c6030"
+}

@@ -1,0 +1,41 @@
+>       s = Serializer("secret-key", max_payload_size=4)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Serializer.__init__() got an unexpected keyword argument 'max_payload_size'
+
+tests/test_feature_max_payload_size_guard.py:207: TypeError
+________________ test_text_serializer_length_measured_in_bytes _________________
+
+    def test_text_serializer_length_measured_in_bytes():
+>       s = Serializer("secret-key", max_payload_size=3)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Serializer.__init__() got an unexpected keyword argument 'max_payload_size'
+
+tests/test_feature_max_payload_size_guard.py:219: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_max_payload_size_guard.py::test_exact_limit_accepted_and_one_over_rejected
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[0]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[-1]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[-100]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[True]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[False]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[10.0]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_max_payload_size_raises_value_error[10]
+FAILED tests/test_feature_max_payload_size_guard.py::test_class_default_used_and_explicit_argument_overrides
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_class_default_raises_value_error[0]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_class_default_raises_value_error[-3]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_class_default_raises_value_error[True]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_class_default_raises_value_error[2.5]
+FAILED tests/test_feature_max_payload_size_guard.py::test_invalid_class_default_raises_value_error[7]
+FAILED tests/test_feature_max_payload_size_guard.py::test_unlimited_by_default
+FAILED tests/test_feature_max_payload_size_guard.py::test_url_safe_compressed_over_limit_rejected_exact_accepted
+FAILED tests/test_feature_max_payload_size_guard.py::test_url_safe_large_compression_bomb_rejected
+FAILED tests/test_feature_max_payload_size_guard.py::test_url_safe_uncompressed_over_limit_rejected
+FAILED tests/test_feature_max_payload_size_guard.py::test_url_safe_malformed_compressed_with_limit[truncated]
+FAILED tests/test_feature_max_payload_size_guard.py::test_url_safe_malformed_compressed_with_limit[garbage]
+FAILED tests/test_feature_max_payload_size_guard.py::test_signature_and_expiry_checked_before_size
+FAILED tests/test_feature_max_payload_size_guard.py::test_loads_unsafe_returns_false_none_when_over_limit
+FAILED tests/test_feature_max_payload_size_guard.py::test_dumping_is_not_limited
+FAILED tests/test_feature_max_payload_size_guard.py::test_load_payload_override_serializer_checked_and_not_called
+FAILED tests/test_feature_max_payload_size_guard.py::test_text_serializer_length_measured_in_bytes
+25 failed, 297 passed in 0.49s
+[clickforge] feature tests 0/25 passing, regression failures 0/297 -> reward 0.0000

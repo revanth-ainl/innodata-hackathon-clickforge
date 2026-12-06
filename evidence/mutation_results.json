@@ -1,0 +1,738 @@
+{
+  "command-prefix-matching": {
+    "total": 20,
+    "killed": 17,
+    "score": 0.85,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 2119,
+        "operator": "negate-eq",
+        "original": "if len(matches) == 1:",
+        "mutated": "if len(matches) != 1:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1802,
+        "operator": "drop-statement",
+        "original": "command = self.get_command(ctx, name)",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2164,
+        "operator": "drop-statement",
+        "original": "command = self.get_command(ctx, name)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2117,
+        "operator": "drop-statement",
+        "original": "matches = self._match_abbreviation(ctx, cmd_name)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2116,
+        "operator": "is-to-is-not",
+        "original": "if cmd is None and self.allow_abbreviations:",
+        "mutated": "if cmd is not None and self.allow_abbreviations:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2167,
+        "operator": "drop-statement",
+        "original": "matches.append((name, command))",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2127,
+        "operator": "drop-statement",
+        "original": "candidates = \", \".join(f\"'{name}'\" for name, _cmd in matches)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2156,
+        "operator": "drop-statement",
+        "original": "return []",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2169,
+        "operator": "drop-statement",
+        "original": "return matches",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2160,
+        "operator": "in-to-not-in",
+        "original": "for name in sorted(dict.fromkeys(self.list_commands(ctx))):",
+        "mutated": "for name not in sorted(dict.fromkeys(self.list_commands(ctx))):",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2127,
+        "operator": "in-to-not-in",
+        "original": "candidates = \", \".join(f\"'{name}'\" for name, _cmd in matches)",
+        "mutated": "candidates = \", \".join(f\"'{name}'\" for name, _cmd not in matches)",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2166,
+        "operator": "is-not-to-is",
+        "original": "if command is not None and not command.hidden:",
+        "mutated": "if command is None and not command.hidden:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2130,
+        "operator": "drop-statement",
+        "original": "token=make_str(args[0]), candidates=candidates",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2166,
+        "operator": "drop-not",
+        "original": "if command is not None and not command.hidden:",
+        "mutated": "if command is None and not command.hidden:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 78,
+        "operator": "and-to-or",
+        "original": "if command is not None and not command.hidden:",
+        "mutated": "if command is not None or not command.hidden:",
+        "killed": false
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2116,
+        "operator": "and-to-or",
+        "original": "if cmd is None and self.allow_abbreviations:",
+        "mutated": "if cmd is None or self.allow_abbreviations:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2155,
+        "operator": "or-to-and",
+        "original": "if not token or _split_opt(token)[0]:",
+        "mutated": "if not token and _split_opt(token)[0]:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2166,
+        "operator": "and-to-or",
+        "original": "if command is not None and not command.hidden:",
+        "mutated": "if command is not None or not command.hidden:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2123,
+        "operator": "boundary-gt",
+        "original": "if len(matches) > 1:",
+        "mutated": "if len(matches) >= 1:",
+        "killed": false
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1750,
+        "operator": "false-to-true",
+        "original": "allow_abbreviations: bool = False,",
+        "mutated": "allow_abbreviations: bool = True,",
+        "killed": true
+      }
+    ]
+  },
+  "duration-param-type": {
+    "total": 20,
+    "killed": 19,
+    "score": 0.95,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/click/types.py",
+        "line": 769,
+        "operator": "and-to-or",
+        "original": "if (self.min is not None and rv < self.min) or (",
+        "mutated": "if (self.min is not None or rv < self.min) or (",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 745,
+        "operator": "in-to-not-in",
+        "original": "for number, unit in segments:",
+        "mutated": "for number, unit not in segments:",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 726,
+        "operator": "drop-statement",
+        "original": "index = _DURATION_UNIT_ORDER.index(unit)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 843,
+        "operator": "drop-statement",
+        "original": "self.min = min",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 746,
+        "operator": "drop-statement",
+        "original": "total += timedelta(**{_DURATION_UNITS[unit]: float(number)})",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 692,
+        "operator": "drop-not",
+        "original": "if not _DURATION_FULL_RE.fullmatch(text):",
+        "mutated": "if _DURATION_FULL_RE.fullmatch(text):",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 601,
+        "operator": "drop-statement",
+        "original": "_DURATION_NUMBER = r\"[0-9]+(?:\\.[0-9]+)?\"",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 673,
+        "operator": "drop-statement",
+        "original": "invalid = _(\"{value!r} is not a valid duration.\").format(value=value)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 684,
+        "operator": "drop-statement",
+        "original": "value=value",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 693,
+        "operator": "drop-statement",
+        "original": "self.fail(invalid, param, ctx)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 770,
+        "operator": "boundary-gt",
+        "original": "self.max is not None and rv > self.max",
+        "mutated": "self.max is not None and rv >= self.max",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 769,
+        "operator": "drop-not",
+        "original": "if (self.min is not None and rv < self.min) or (",
+        "mutated": "if (self.min is None and rv < self.min) or (",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 754,
+        "operator": "drop-statement",
+        "original": "return f\"x<={self.max}\"",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 728,
+        "operator": "and-to-or",
+        "original": "if prev_index is not None and index <= prev_index:",
+        "mutated": "if prev_index is not None or index <= prev_index:",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 728,
+        "operator": "boundary-le",
+        "original": "if prev_index is not None and index <= prev_index:",
+        "mutated": "if prev_index is not None and index < prev_index:",
+        "killed": false
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 654,
+        "operator": "drop-statement",
+        "original": "self.min = min",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 671,
+        "operator": "drop-statement",
+        "original": "text = value if isinstance(value, str) else str(value)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 769,
+        "operator": "is-not-to-is",
+        "original": "if (self.min is not None and rv < self.min) or (",
+        "mutated": "if (self.min is None and rv < self.min) or (",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 738,
+        "operator": "drop-statement",
+        "original": "seen.add(unit)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 602,
+        "operator": "drop-statement",
+        "original": "_DURATION_BARE_RE = re.compile(_DURATION_NUMBER, re.ASCII)",
+        "mutated": "pass",
+        "killed": true
+      }
+    ]
+  },
+  "option-help-sections": {
+    "total": 7,
+    "killed": 7,
+    "score": 1.0,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 1330,
+        "operator": "drop-statement",
+        "original": "formatter.write_dl(records)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2426,
+        "operator": "drop-statement",
+        "original": "self.help_section = help_section",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1328,
+        "operator": "in-to-not-in",
+        "original": "for section_name, records in sections.items():",
+        "mutated": "for section_name, records not in sections.items():",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1316,
+        "operator": "is-to-is-not",
+        "original": "if rv is None:",
+        "mutated": "if rv is not None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1322,
+        "operator": "drop-statement",
+        "original": "sections.setdefault(param.help_section, []).append(rv)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1319,
+        "operator": "or-to-and",
+        "original": "if param.help_section is None or param is self._help_option:",
+        "mutated": "if param.help_section is None and param is self._help_option:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1319,
+        "operator": "is-to-is-not",
+        "original": "if param.help_section is None or param is self._help_option:",
+        "mutated": "if param.help_section is not None or param is self._help_option:",
+        "killed": true
+      }
+    ]
+  },
+  "option-mutually-exclusive": {
+    "total": 20,
+    "killed": 18,
+    "score": 0.9,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 962,
+        "operator": "in-to-not-in",
+        "original": "for param in self.params:",
+        "mutated": "for param not in self.params:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 138,
+        "operator": "or-to-and",
+        "original": "if not isinstance(param, Option) or not param.mutually_exclusive:",
+        "mutated": "if not isinstance(param, Option) and not param.mutually_exclusive:",
+        "killed": true
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 142,
+        "operator": "drop-statement",
+        "original": "super().__init__(message, ctx)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1452,
+        "operator": "in-to-not-in",
+        "original": "for param in self.params:",
+        "mutated": "for param not in self.params:",
+        "killed": true
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 330,
+        "operator": "drop-statement",
+        "original": "self.other = other",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1423,
+        "operator": "drop-not",
+        "original": "if not ctx.resilient_parsing:",
+        "mutated": "if ctx.resilient_parsing:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 148,
+        "operator": "in-to-not-in",
+        "original": "if name not in names:",
+        "mutated": "if name not not in names:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1224,
+        "operator": "in-to-not-in",
+        "original": "for param in self.params:",
+        "mutated": "for param not in self.params:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 157,
+        "operator": "false-to-true",
+        "original": "if False",
+        "mutated": "if True",
+        "killed": true
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 143,
+        "operator": "drop-statement",
+        "original": "self.param = param",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 287,
+        "operator": "drop-statement",
+        "original": "super().__init__(message, ctx)",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 329,
+        "operator": "drop-statement",
+        "original": "self.param = param",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 142,
+        "operator": "negate-eq",
+        "original": "if name == param.name:",
+        "mutated": "if name != param.name:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 134,
+        "operator": "or-to-and",
+        "original": "params = getattr(command, \"params\", None) or ()",
+        "mutated": "params = getattr(command, \"params\", None) and ()",
+        "killed": true
+      },
+      {
+        "file": "src/click/exceptions.py",
+        "line": 348,
+        "operator": "drop-statement",
+        "original": "super().__init__(message, ctx)",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1456,
+        "operator": "drop-not",
+        "original": "or not is_used(param.name)",
+        "mutated": "or is_used(param.name)",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 157,
+        "operator": "drop-statement",
+        "original": "if False",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1455,
+        "operator": "drop-not",
+        "original": "or not param.mutually_exclusive",
+        "mutated": "or param.mutually_exclusive",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1455,
+        "operator": "or-to-and",
+        "original": "or not param.mutually_exclusive",
+        "mutated": "and not param.mutually_exclusive",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1461,
+        "operator": "drop-not",
+        "original": "if not is_used(name):",
+        "mutated": "if is_used(name):",
+        "killed": true
+      }
+    ]
+  },
+  "value-source-order": {
+    "total": 20,
+    "killed": 20,
+    "score": 1.0,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 852,
+        "operator": "drop-statement",
+        "original": "return self.value_source_order",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2640,
+        "operator": "drop-statement",
+        "original": "envvar_value = self.value_from_envvar(ctx)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 578,
+        "operator": "drop-not",
+        "original": "elif parent is not None:",
+        "mutated": "elif parent is None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 578,
+        "operator": "is-not-to-is",
+        "original": "elif parent is not None:",
+        "mutated": "elif parent is None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 262,
+        "operator": "drop-statement",
+        "original": "return tuple(result)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2655,
+        "operator": "and-to-or",
+        "original": "if isinstance(value, str) and self.nargs != 1:",
+        "mutated": "if isinstance(value, str) or self.nargs != 1:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 576,
+        "operator": "drop-not",
+        "original": "if value_source_order is not None:",
+        "mutated": "if value_source_order is None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 579,
+        "operator": "drop-statement",
+        "original": "resolved_order = parent.value_source_order",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2599,
+        "operator": "false-to-true",
+        "original": "value = ctx.lookup_default(self.name, call=False)",
+        "mutated": "value = ctx.lookup_default(self.name, call=True)",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2655,
+        "operator": "negate-neq",
+        "original": "if isinstance(value, str) and self.nargs != 1:",
+        "mutated": "if isinstance(value, str) and self.nargs == 1:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2647,
+        "operator": "or-to-and",
+        "original": "if default_map_value is not None or ctx._default_map_has(",
+        "mutated": "if default_map_value is not None and ctx._default_map_has(",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2647,
+        "operator": "is-not-to-is",
+        "original": "if default_map_value is not None or ctx._default_map_has(",
+        "mutated": "if default_map_value is None or ctx._default_map_has(",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2601,
+        "operator": "and-to-or",
+        "original": "if value is None and not ctx._default_map_has(self.name):",
+        "mutated": "if value is None or not ctx._default_map_has(self.name):",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 254,
+        "operator": "in-to-not-in",
+        "original": "if entry in result:",
+        "mutated": "if entry not in result:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 231,
+        "operator": "drop-statement",
+        "original": "raise ValueError(message)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2656,
+        "operator": "drop-statement",
+        "original": "value = self.type.split_envvar_value(value)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 849,
+        "operator": "is-to-is-not",
+        "original": "if self.value_source_order is None:",
+        "mutated": "if self.value_source_order is not None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 576,
+        "operator": "is-not-to-is",
+        "original": "if value_source_order is not None:",
+        "mutated": "if value_source_order is None:",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2646,
+        "operator": "drop-statement",
+        "original": "default_map_value = ctx.lookup_default(self.name)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 856,
+        "operator": "in-to-not-in",
+        "original": "return ParameterSource.DEFAULT_MAP in self._get_value_source_order()",
+        "mutated": "return ParameterSource.DEFAULT_MAP not in self._get_value_source_order()",
+        "killed": true
+      }
+    ]
+  }
+}

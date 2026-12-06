@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 15,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_option_mutually_exclusive.py::test_argument_target_and_multi_spelling_hint",
+      "tests/test_feature_option_mutually_exclusive.py::test_attribute_normalization",
+      "tests/test_feature_option_mutually_exclusive.py::test_basic_conflict_both_orders",
+      "tests/test_feature_option_mutually_exclusive.py::test_check_timing_and_precedence",
+      "tests/test_feature_option_mutually_exclusive.py::test_context_invoke_skips_check",
+      "tests/test_feature_option_mutually_exclusive.py::test_defaults_default_map_and_prompt_do_not_count",
+      "tests/test_feature_option_mutually_exclusive.py::test_deterministic_reporting_order",
+      "tests/test_feature_option_mutually_exclusive.py::test_envvar_and_value_equal_to_default_count",
+      "tests/test_feature_option_mutually_exclusive.py::test_exception_class_and_propagation",
+      "tests/test_feature_option_mutually_exclusive.py::test_false_side_of_bool_flag_counts",
+      "tests/test_feature_option_mutually_exclusive.py::test_group_and_subcommand_scope",
+      "tests/test_feature_option_mutually_exclusive.py::test_plain_string_rejected",
+      "tests/test_feature_option_mutually_exclusive.py::test_required_argument_target_hint",
+      "tests/test_feature_option_mutually_exclusive.py::test_resilient_parsing_skips_check",
+      "tests/test_feature_option_mutually_exclusive.py::test_validation_unknown_and_self"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": []
+  }
+}

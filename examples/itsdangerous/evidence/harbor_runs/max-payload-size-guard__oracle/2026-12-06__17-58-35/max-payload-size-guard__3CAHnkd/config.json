@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/max-payload-size-guard"
+    },
+    "trial_name": "max-payload-size-guard__3CAHnkd",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/max-payload-size-guard__oracle/2026-12-06__17-58-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6202cae1-9a16-4d6f-a0e7-44a5d2229b19"
+}

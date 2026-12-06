@@ -1,0 +1,194 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5bf8cc9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -210,6 +210,65 @@ class ParameterSource(enum.IntEnum):
+     """Used the default specified by the parameter."""
+ 
+ 
++#: The order in which value sources are consulted when
++#: :attr:`Context.value_source_order` is ``None``.
++_DEFAULT_VALUE_SOURCE_ORDER: tuple[ParameterSource, ...] = (
++    ParameterSource.ENVIRONMENT,
++    ParameterSource.DEFAULT_MAP,
++)
++
++
++def _normalize_value_source_order(
++    value: cabc.Iterable[ParameterSource] | None,
++) -> tuple[ParameterSource, ...] | None:
++    """Validate a ``value_source_order`` setting and return it as a tuple.
++
++    :meta private:
++    """
++    if value is None:
++        return None
++
++    if isinstance(value, (str, bytes)):
++        raise ValueError(
++            "'value_source_order' must be a sequence of ParameterSource members,"
++            f" got {value!r}."
++        )
++
++    try:
++        entries: tuple[t.Any, ...] = tuple(value)
++    except TypeError:
++        raise ValueError(
++            "'value_source_order' must be a sequence of ParameterSource members,"
++            f" got {value!r}."
++        ) from None
++
++    seen: set[ParameterSource] = set()
++
++    for entry in entries:
++        if not isinstance(entry, ParameterSource):
++            raise ValueError(
++                "'value_source_order' entries must be ParameterSource members,"
++                f" got {entry!r}."
++            )
++
++        if entry not in (ParameterSource.ENVIRONMENT, ParameterSource.DEFAULT_MAP):
++            raise ValueError(
++                "'value_source_order' only accepts ParameterSource.ENVIRONMENT"
++                " and ParameterSource.DEFAULT_MAP, got"
++                f" ParameterSource.{entry.name}."
++            )
++
++        if entry in seen:
++            raise ValueError(
++                f"'value_source_order' contains ParameterSource.{entry.name}"
++                " more than once."
++            )
++
++        seen.add(entry)
++
++    return entries
++
++
+ class Context:
+     """The context is a special internal object that holds state relevant
+     for the script execution at every single level.  It's normally invisible
+@@ -280,6 +339,17 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param value_source_order: The order in which the sources of a
++        parameter's value are consulted when the command line does not
++        provide a value. It is an iterable of :class:`ParameterSource`
++        members, and only ``ParameterSource.ENVIRONMENT`` and
++        ``ParameterSource.DEFAULT_MAP`` are allowed. Sources that are
++        omitted are never consulted. If this is ``None``, the value from
++        the parent context is used, and the default order is the
++        environment variable followed by ``default_map``.
++
++    .. versionadded:: 8.6
++        The ``value_source_order`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +406,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    value_source_order: tuple[ParameterSource, ...] | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +431,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        value_source_order: cabc.Iterable[ParameterSource] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +579,13 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if value_source_order is None and parent is not None:
++            value_source_order = parent.value_source_order
++
++        #: The order in which the sources of parameter values are consulted.
++        #: ``None`` means the default order. See :class:`Context`.
++        self.value_source_order = _normalize_value_source_order(value_source_order)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -808,6 +887,16 @@ class Context:
+ 
+         return value
+ 
++    def _resolved_value_source_order(self) -> tuple[ParameterSource, ...]:
++        """The order in which parameter value sources are consulted.
++
++        :meta private:
++        """
++        if self.value_source_order is None:
++            return _DEFAULT_VALUE_SOURCE_ORDER
++
++        return self.value_source_order
++
+     def fail(self, message: str) -> t.NoReturn:
+         """Aborts the execution of the program with a specific error
+         message.
+@@ -2502,9 +2591,12 @@ class Parameter(ABC):
+         .. versionchanged:: 8.0
+             Added the ``call`` parameter.
+         """
+-        value = ctx.lookup_default(self.name, call=False)
++        if ParameterSource.DEFAULT_MAP in ctx._resolved_value_source_order():
++            value = ctx.lookup_default(self.name, call=False)
+ 
+-        if value is None and not ctx._default_map_has(self.name):
++            if value is None and not ctx._default_map_has(self.name):
++                value = self.default
++        else:
+             value = self.default
+ 
+         if call and callable(value):
+@@ -2539,21 +2631,28 @@ class Parameter(ABC):
+         )
+ 
+         if value is UNSET:
+-            envvar_value = self.value_from_envvar(ctx)
+-            if envvar_value is not None:
+-                value = envvar_value
+-                source = ParameterSource.ENVIRONMENT
+-
+-        if value is UNSET:
+-            default_map_value = ctx.lookup_default(self.name)
+-            if default_map_value is not None or ctx._default_map_has(self.name):
+-                value = default_map_value
+-                source = ParameterSource.DEFAULT_MAP
+-
+-                # A string from default_map must be split for multi-value
+-                # parameters, matching value_from_envvar behavior.
+-                if isinstance(value, str) and self.nargs != 1:
+-                    value = self.type.split_envvar_value(value)
++            for candidate in ctx._resolved_value_source_order():
++                if candidate is ParameterSource.ENVIRONMENT:
++                    envvar_value = self.value_from_envvar(ctx)
++                    if envvar_value is not None:
++                        value = envvar_value
++                        source = ParameterSource.ENVIRONMENT
++                        break
++                elif candidate is ParameterSource.DEFAULT_MAP:
++                    default_map_value = ctx.lookup_default(self.name)
++                    if (
++                        default_map_value is not None
++                        or ctx._default_map_has(self.name)
++                    ):
++                        value = default_map_value
++                        source = ParameterSource.DEFAULT_MAP
++
++                        # A string from default_map must be split for multi-value
++                        # parameters, matching value_from_envvar behavior.
++                        if isinstance(value, str) and self.nargs != 1:
++                            value = self.type.split_envvar_value(value)
++
++                        break
+ 
+         if value is UNSET:
+             default_value = self.get_default(ctx)

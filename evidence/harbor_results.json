@@ -1,0 +1,102 @@
+[
+  {
+    "task": "command-prefix-matching",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/command-prefix-matching -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matching__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 19.1
+  },
+  {
+    "task": "command-prefix-matching",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/command-prefix-matching -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/command-prefix-matching__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 17.5
+  },
+  {
+    "task": "duration-param-type",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/duration-param-type -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/duration-param-type__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 17.2
+  },
+  {
+    "task": "duration-param-type",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/duration-param-type -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/duration-param-type__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 20.7
+  },
+  {
+    "task": "option-help-sections",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-help-sections -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-help-sections__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 14.7
+  },
+  {
+    "task": "option-help-sections",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-help-sections -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-help-sections__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 15.3
+  },
+  {
+    "task": "option-mutually-exclusive",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-mutually-exclusive -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-mutually-exclusive__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 15.8
+  },
+  {
+    "task": "option-mutually-exclusive",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/option-mutually-exclusive -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/option-mutually-exclusive__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 16.1
+  },
+  {
+    "task": "value-source-order",
+    "agent": "nop",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/value-source-order -a nop -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/value-source-order__nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 15.9
+  },
+  {
+    "task": "value-source-order",
+    "agent": "oracle",
+    "command": "/Users/revanth/.local/bin/harbor run -p /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/value-source-order -a oracle -k 1 -o /Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/value-source-order__oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 16.0
+  }
+]

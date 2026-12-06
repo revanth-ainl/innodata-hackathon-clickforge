@@ -1,0 +1,100 @@
+[
+  {
+    "task": "command-prefix-matching",
+    "model": "claude-cli:claude-haiku-5-5",
+    "llm_seconds": 9.2,
+    "status": "graded",
+    "reward": 0.6667,
+    "feature_tests_passed": 10,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "duration-param-type",
+    "model": "claude-cli:claude-haiku-5-5",
+    "llm_seconds": 35.4,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 52,
+    "feature_tests_total": 52,
+    "regressions": 0
+  },
+  {
+    "task": "option-help-sections",
+    "model": "claude-cli:claude-haiku-5-5",
+    "llm_seconds": 13.0,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 15,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "option-mutually-exclusive",
+    "model": "claude-cli:claude-haiku-5-5",
+    "llm_seconds": 11.1,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 15,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "value-source-order",
+    "model": "claude-cli:claude-haiku-5-5",
+    "llm_seconds": 41.4,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 23,
+    "feature_tests_total": 23,
+    "regressions": 0
+  },
+  {
+    "task": "command-prefix-matching",
+    "model": "claude-cli:claude-sonnet-5-5",
+    "llm_seconds": 14.9,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 15,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "duration-param-type",
+    "model": "claude-cli:claude-sonnet-5-5",
+    "llm_seconds": 22.1,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 52,
+    "feature_tests_total": 52,
+    "regressions": 0
+  },
+  {
+    "task": "option-help-sections",
+    "model": "claude-cli:claude-sonnet-5-5",
+    "llm_seconds": 8.3,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 15,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "option-mutually-exclusive",
+    "model": "claude-cli:claude-sonnet-5-5",
+    "llm_seconds": 20.1,
+    "status": "graded",
+    "reward": 1.0,
+    "feature_tests_passed": 15,
+    "feature_tests_total": 15,
+    "regressions": 0
+  },
+  {
+    "task": "value-source-order",
+    "model": "claude-cli:claude-sonnet-5-5",
+    "llm_seconds": 22.0,
+    "edit_error": "search block not found in src/click/core.py:\n        if value is UNSET:\n            envvar_value = self.value_from_envvar(ctx)\n            if envvar_value is not None:\n                value = envvar_value\n                source = ParameterSource.ENVIRONMENT\n\n        if value is UNSET:\n            de",
+    "status": "no_valid_patch",
+    "reward": 0.0
+  }
+]

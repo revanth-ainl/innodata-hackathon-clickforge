@@ -1,0 +1,41 @@
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[None]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[2h-expected0]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1h30m-expected1]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1.5d-expected2]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[ 1.5D -expected3]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1H30M-expected4]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[ 1h30m -expected5]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[2MS-expected6]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1ms-expected7]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1m5s-expected8]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[007s-expected9]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[3w-expected10]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1w2d3h4m5s6ms-expected11]
+FAILED tests/test_feature_duration_param_type.py::test_bare_numbers_and_default_unit
+FAILED tests/test_feature_duration_param_type.py::test_timedelta_input_passthrough_and_bounds
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[   ]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h30]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h 30m]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1,5h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[-1h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h-]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[abc]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[-5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[+5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1e3]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[.5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[5.]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1_000]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[.5h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[5.h]
+FAILED tests/test_feature_duration_param_type.py::test_unknown_unit_message_preserves_original_case
+FAILED tests/test_feature_duration_param_type.py::test_repeated_and_misordered_units
+FAILED tests/test_feature_duration_param_type.py::test_bounds_inclusive_and_range_messages
+FAILED tests/test_feature_duration_param_type.py::test_overflow_reports_invalid_duration
+FAILED tests/test_feature_duration_param_type.py::test_context_free_use_and_none
+FAILED tests/test_feature_duration_param_type.py::test_command_line_integration
+FAILED tests/test_feature_duration_param_type.py::test_existing_number_range_types_unchanged
+52 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.56s
+[clickforge] feature tests 0/52 passing, regression failures 0/2434 -> reward 0.0000

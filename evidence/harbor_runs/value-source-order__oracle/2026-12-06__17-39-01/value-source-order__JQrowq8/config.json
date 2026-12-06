@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/tasks/value-source-order"
+    },
+    "trial_name": "value-source-order__JQrowq8",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/evidence/harbor_runs/value-source-order__oracle/2026-12-06__17-39-01",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d549f5a9-f010-458f-b47e-cd327245492d"
+}

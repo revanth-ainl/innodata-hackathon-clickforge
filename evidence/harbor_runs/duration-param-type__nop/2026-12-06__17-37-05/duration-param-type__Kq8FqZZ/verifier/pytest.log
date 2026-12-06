@@ -1,0 +1,1168 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+................sssssssssssssssssssss..................ss............... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...........................................................s............ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+...............................................................          [100%]
+=================================== FAILURES ===================================
+________________ test_public_attributes_metadata_and_info_dict _________________
+
+    def test_public_attributes_metadata_and_info_dict():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:16: ImportError
+_______________ test_constructor_rejects_invalid_default_unit[H] _______________
+
+unit = 'H'
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+______________ test_constructor_rejects_invalid_default_unit[sec] ______________
+
+unit = 'sec'
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+_______________ test_constructor_rejects_invalid_default_unit[] ________________
+
+unit = ''
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+______________ test_constructor_rejects_invalid_default_unit[us] _______________
+
+unit = 'us'
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+______________ test_constructor_rejects_invalid_default_unit[MS] _______________
+
+unit = 'MS'
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+_______________ test_constructor_rejects_invalid_default_unit[x] _______________
+
+unit = 'x'
+
+    @pytest.mark.parametrize("unit", ["H", "sec", "", "us", "MS", "x"])
+    def test_constructor_rejects_invalid_default_unit(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:55: ImportError
+_______________ test_constructor_accepts_valid_default_units[w] ________________
+
+unit = 'w'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+_______________ test_constructor_accepts_valid_default_units[d] ________________
+
+unit = 'd'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+_______________ test_constructor_accepts_valid_default_units[h] ________________
+
+unit = 'h'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+_______________ test_constructor_accepts_valid_default_units[m] ________________
+
+unit = 'm'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+_______________ test_constructor_accepts_valid_default_units[s] ________________
+
+unit = 's'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+_______________ test_constructor_accepts_valid_default_units[ms] _______________
+
+unit = 'ms'
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+______________ test_constructor_accepts_valid_default_units[None] ______________
+
+unit = None
+
+    @pytest.mark.parametrize("unit", ["w", "d", "h", "m", "s", "ms", None])
+    def test_constructor_accepts_valid_default_units(unit):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:68: ImportError
+__________________ test_parses_valid_durations[2h-expected0] ___________________
+
+value = '2h', expected = datetime.timedelta(seconds=7200)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+_________________ test_parses_valid_durations[1h30m-expected1] _________________
+
+value = '1h30m', expected = datetime.timedelta(seconds=5400)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+_________________ test_parses_valid_durations[1.5d-expected2] __________________
+
+value = '1.5d', expected = datetime.timedelta(days=1, seconds=43200)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+________________ test_parses_valid_durations[ 1.5D -expected3] _________________
+
+value = ' 1.5D ', expected = datetime.timedelta(days=1, seconds=43200)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+_________________ test_parses_valid_durations[1H30M-expected4] _________________
+
+value = '1H30M', expected = datetime.timedelta(seconds=5400)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+________________ test_parses_valid_durations[ 1h30m -expected5] ________________
+
+value = ' 1h30m ', expected = datetime.timedelta(seconds=5400)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+__________________ test_parses_valid_durations[2MS-expected6] __________________
+
+value = '2MS', expected = datetime.timedelta(microseconds=2000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+__________________ test_parses_valid_durations[1ms-expected7] __________________
+
+value = '1ms', expected = datetime.timedelta(microseconds=1000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+_________________ test_parses_valid_durations[1m5s-expected8] __________________
+
+value = '1m5s', expected = datetime.timedelta(seconds=65)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+_________________ test_parses_valid_durations[007s-expected9] __________________
+
+value = '007s', expected = datetime.timedelta(seconds=7)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+__________________ test_parses_valid_durations[3w-expected10] __________________
+
+value = '3w', expected = datetime.timedelta(days=21)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+____________ test_parses_valid_durations[1w2d3h4m5s6ms-expected11] _____________
+
+value = '1w2d3h4m5s6ms'
+expected = datetime.timedelta(days=9, seconds=11045, microseconds=6000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("2h", timedelta(hours=2)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("1.5d", timedelta(days=1, hours=12)),
+            (" 1.5D ", timedelta(days=1, hours=12)),
+            ("1H30M", timedelta(hours=1, minutes=30)),
+            (" 1h30m ", timedelta(hours=1, minutes=30)),
+            ("2MS", timedelta(milliseconds=2)),
+            ("1ms", timedelta(milliseconds=1)),
+            ("1m5s", timedelta(minutes=1, seconds=5)),
+            ("007s", timedelta(seconds=7)),
+            ("3w", timedelta(weeks=3)),
+            (
+                "1w2d3h4m5s6ms",
+                timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6),
+            ),
+        ],
+    )
+    def test_parses_valid_durations(value, expected):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:94: ImportError
+______________________ test_bare_numbers_and_default_unit ______________________
+
+    def test_bare_numbers_and_default_unit():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:102: ImportError
+_________________ test_timedelta_input_passthrough_and_bounds __________________
+
+    def test_timedelta_input_passthrough_and_bounds():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:124: ImportError
+________________________ test_invalid_format_message[] _________________________
+
+value = ''
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[   ] _______________________
+
+value = '   '
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+________________________ test_invalid_format_message[h] ________________________
+
+value = 'h'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+______________________ test_invalid_format_message[1h30] _______________________
+
+value = '1h30'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_____________________ test_invalid_format_message[1h 30m] ______________________
+
+value = '1h 30m'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+______________________ test_invalid_format_message[1,5h] _______________________
+
+value = '1,5h'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[-1h] _______________________
+
+value = '-1h'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[1h-] _______________________
+
+value = '1h-'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[abc] _______________________
+
+value = 'abc'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[-5] ________________________
+
+value = '-5'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[+5] ________________________
+
+value = '+5'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[1e3] _______________________
+
+value = '1e3'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[.5] ________________________
+
+value = '.5'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[5.] ________________________
+
+value = '5.'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+______________________ test_invalid_format_message[1_000] ______________________
+
+value = '1_000'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[.5h] _______________________
+
+value = '.5h'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+_______________________ test_invalid_format_message[5.h] _______________________
+
+value = '5.h'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "",
+            "   ",
+            "h",
+            "1h30",
+            "1h 30m",
+            "1,5h",
+            "-1h",
+            "1h-",
+            "abc",
+            "-5",
+            "+5",
+            "1e3",
+            ".5",
+            "5.",
+            "1_000",
+            ".5h",
+            "5.h",
+        ],
+    )
+    def test_invalid_format_message(value):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:171: ImportError
+______________ test_unknown_unit_message_preserves_original_case _______________
+
+    def test_unknown_unit_message_preserves_original_case():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:177: ImportError
+______________________ test_repeated_and_misordered_units ______________________
+
+    def test_repeated_and_misordered_units():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:197: ImportError
+___________________ test_bounds_inclusive_and_range_messages ___________________
+
+    def test_bounds_inclusive_and_range_messages():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:222: ImportError
+____________________ test_overflow_reports_invalid_duration ____________________
+
+    def test_overflow_reports_invalid_duration():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:245: ImportError
+________________________ test_context_free_use_and_none ________________________
+
+    def test_context_free_use_and_none():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:255: ImportError
+________________________ test_command_line_integration _________________________
+
+runner = <click.testing.CliRunner object at 0xffff9480d610>
+
+    def test_command_line_integration(runner):
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:268: ImportError
+__________________ test_existing_number_range_types_unchanged __________________
+
+    def test_existing_number_range_types_unchanged():
+>       from click import Duration
+E       ImportError: cannot import name 'Duration' from 'click' (/app/src/click/__init__.py)
+
+tests/test_feature_duration_param_type.py:299: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_feature_duration_param_type.py::test_public_attributes_metadata_and_info_dict
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[H]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[sec]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[us]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[MS]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_rejects_invalid_default_unit[x]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[w]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[d]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[h]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[m]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[s]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[ms]
+FAILED tests/test_feature_duration_param_type.py::test_constructor_accepts_valid_default_units[None]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[2h-expected0]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1h30m-expected1]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1.5d-expected2]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[ 1.5D -expected3]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1H30M-expected4]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[ 1h30m -expected5]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[2MS-expected6]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1ms-expected7]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1m5s-expected8]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[007s-expected9]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[3w-expected10]
+FAILED tests/test_feature_duration_param_type.py::test_parses_valid_durations[1w2d3h4m5s6ms-expected11]
+FAILED tests/test_feature_duration_param_type.py::test_bare_numbers_and_default_unit
+FAILED tests/test_feature_duration_param_type.py::test_timedelta_input_passthrough_and_bounds
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[   ]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h30]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h 30m]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1,5h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[-1h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1h-]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[abc]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[-5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[+5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1e3]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[.5]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[5.]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[1_000]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[.5h]
+FAILED tests/test_feature_duration_param_type.py::test_invalid_format_message[5.h]
+FAILED tests/test_feature_duration_param_type.py::test_unknown_unit_message_preserves_original_case
+FAILED tests/test_feature_duration_param_type.py::test_repeated_and_misordered_units
+FAILED tests/test_feature_duration_param_type.py::test_bounds_inclusive_and_range_messages
+FAILED tests/test_feature_duration_param_type.py::test_overflow_reports_invalid_duration
+FAILED tests/test_feature_duration_param_type.py::test_context_free_use_and_none
+FAILED tests/test_feature_duration_param_type.py::test_command_line_integration
+FAILED tests/test_feature_duration_param_type.py::test_existing_number_range_types_unchanged
+52 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.56s

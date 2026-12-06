@@ -1,0 +1,91 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..16ef327 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,15 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param allow_abbreviations: Allow subcommands to be given as an unambiguous
++        prefix of their name. An exact name always wins, hidden commands are
++        never matched by prefix, and an ambiguous prefix is a usage error. Not
++        inherited by nested groups.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``allow_abbreviations`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1725,6 +1732,7 @@ class Group(Command):
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
++    allow_abbreviations: bool
+     _result_callback: t.Callable[..., t.Any] | None
+ 
+     def __init__(
+@@ -1738,6 +1746,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_abbreviations: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1771,6 +1780,7 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        self.allow_abbreviations = allow_abbreviations
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -2089,6 +2099,7 @@ class Group(Command):
+         self, ctx: Context, args: list[str]
+     ) -> tuple[str | None, Command | None, list[str]]:
+         cmd_name = make_str(args[0])
++        typed_name = cmd_name
+ 
+         # Get the command
+         cmd = self.get_command(ctx, cmd_name)
+@@ -2099,6 +2110,38 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # Opt-in unambiguous prefix matching. Hidden commands are skipped.
++        if (
++            cmd is None
++            and self.allow_abbreviations
++            and cmd_name
++            and not _split_opt(cmd_name)[0]
++        ):
++            candidates: dict[str, Command] = {}
++
++            for name in self.list_commands(ctx):
++                if name in candidates or not name.startswith(cmd_name):
++                    continue
++
++                candidate = self.get_command(ctx, name)
++
++                if candidate is not None and not candidate.hidden:
++                    candidates[name] = candidate
++
++            if len(candidates) == 1:
++                ((cmd_name, cmd),) = candidates.items()
++            elif len(candidates) > 1:
++                if ctx.resilient_parsing:
++                    return None, None, args[1:]
++
++                names = ", ".join(f"'{n}'" for n in sorted(candidates))
++                raise UsageError(
++                    _("Ambiguous command '{token}': could be {names}").format(
++                        token=typed_name, names=names
++                    ),
++                    ctx=ctx,
++                )
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like

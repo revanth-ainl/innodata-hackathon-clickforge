@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/tasks/signer-key-rotation-introspection"
+    },
+    "trial_name": "signer-key-rotation-introspectio__iUPyFR4",
+    "trials_dir": "/Users/revanth/Projectes/Projectes/Innodata AI Hackathon/innodata-hackathon-clickforge/examples/itsdangerous/evidence/harbor_runs/signer-key-rotation-introspection__nop/2026-12-06__17-58-45",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7fedba5b-0de3-4faa-979a-c7f20787ebd0"
+}

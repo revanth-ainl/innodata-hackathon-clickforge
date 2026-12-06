@@ -1,0 +1,41 @@
+
+    def test_overridden_hook_sets_effective_limit():
+        class TenSecondSigner(TimestampSigner):
+            def max_age_to_seconds(self, max_age):
+                return 10
+    
+        class NoLimitSigner(TimestampSigner):
+            def max_age_to_seconds(self, max_age):
+                return None
+    
+        with freeze_time("2024-01-01 00:00:00") as frozen:
+            ten = TenSecondSigner("secret-key")
+            unlimited = NoLimitSigner("secret-key")
+            token = ten.sign("hello")
+            frozen.tick(timedelta(seconds=20))
+    
+>           with pytest.raises(SignatureExpired) as exc_info:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'itsdangerous.exc.SignatureExpired'>
+
+tests/test_feature_timedelta_max_age.py:199: Failed
+=========================== short test summary info ============================
+FAILED tests/test_feature_timedelta_max_age.py::test_hook_normalizes_values
+FAILED tests/test_feature_timedelta_max_age.py::test_unsign_accepts_timedelta_within_window
+FAILED tests/test_feature_timedelta_max_age.py::test_unsign_timedelta_expired_message_uses_integer_seconds
+FAILED tests/test_feature_timedelta_max_age.py::test_timedelta_fraction_truncated_for_expiry
+FAILED tests/test_feature_timedelta_max_age.py::test_negative_int_raises_value_error
+FAILED tests/test_feature_timedelta_max_age.py::test_negative_timedelta_judged_before_truncation
+FAILED tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[True-bool]
+FAILED tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[False-bool]
+FAILED tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[1.5-float]
+FAILED tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[10-str]
+FAILED tests/test_feature_timedelta_max_age.py::test_wrong_type_raises_type_error[value4-Decimal]
+FAILED tests/test_feature_timedelta_max_age.py::test_normalization_happens_before_signature_check
+FAILED tests/test_feature_timedelta_max_age.py::test_validate_propagates_invalid_max_age
+FAILED tests/test_feature_timedelta_max_age.py::test_serializer_loads_accepts_timedelta
+FAILED tests/test_feature_timedelta_max_age.py::test_serializer_loads_invalid_max_age_not_converted
+FAILED tests/test_feature_timedelta_max_age.py::test_serializer_loads_unsafe_timedelta_and_invalid
+FAILED tests/test_feature_timedelta_max_age.py::test_overridden_hook_sets_effective_limit
+17 failed, 297 passed in 0.55s
+[clickforge] feature tests 0/17 passing, regression failures 0/297 -> reward 0.0000

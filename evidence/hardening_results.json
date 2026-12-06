@@ -1,0 +1,38 @@
+[
+  {
+    "task": "command-prefix-matching",
+    "before": "17/20",
+    "status": "hardened",
+    "after": "17/20",
+    "fail_to_pass": 15
+  },
+  {
+    "task": "duration-param-type",
+    "before": "18/20",
+    "status": "hardened",
+    "after": "19/20",
+    "fail_to_pass": 52
+  },
+  {
+    "task": "option-help-sections",
+    "before": "7/7",
+    "status": "unchanged",
+    "after": "7/7"
+  },
+  {
+    "task": "option-mutually-exclusive",
+    "before": "18/20",
+    "status": "rejected",
+    "after": "18/20",
+    "problems": [
+      "feature tests failing WITH the reference solution: tests/test_feature_option_mutually_exclusive.py::test_option_usage_error_precedes_conflict"
+    ]
+  },
+  {
+    "task": "value-source-order",
+    "before": "16/20",
+    "status": "hardened",
+    "after": "20/20",
+    "fail_to_pass": 23
+  }
+]

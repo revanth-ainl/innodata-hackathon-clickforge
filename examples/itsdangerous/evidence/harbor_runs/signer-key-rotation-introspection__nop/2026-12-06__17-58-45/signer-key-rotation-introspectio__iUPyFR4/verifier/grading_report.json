@@ -1,0 +1,27 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 14,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_signer_key_rotation_introspection.py::test_accepts_str_and_bytes",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_bad_signature_message_and_payload",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_duplicate_keys_report_highest_index",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_invalid_base64_signature_counts_as_no_match",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_middle_key_of_three",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_needs_rotation_true_for_old_false_for_new",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_new_methods_have_versionadded_docstrings",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_no_separator_custom_sep_message",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_no_separator_error_message",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_single_key_index_zero_and_no_rotation",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_splits_on_last_separator",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_timestamp_signer_inherits_without_timestamp_check",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_unsign_with_key_index_reports_newest_key",
+      "tests/test_feature_signer_key_rotation_introspection.py::test_unsign_with_key_index_reports_old_key"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 297,
+    "failed": []
+  }
+}

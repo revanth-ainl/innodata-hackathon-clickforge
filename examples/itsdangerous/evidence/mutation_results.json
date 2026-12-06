@@ -1,0 +1,498 @@
+{
+  "max-payload-size-guard": {
+    "total": 20,
+    "killed": 16,
+    "score": 0.8,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 433,
+        "operator": "false-to-true",
+        "original": "return False, None",
+        "mutated": "return True, None",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 52,
+        "operator": "drop-not",
+        "original": "\"Could not zlib decompress the payload before decoding\"",
+        "mutated": "\"Could zlib decompress the payload before decoding\"",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 280,
+        "operator": "drop-statement",
+        "original": "return err",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 305,
+        "operator": "boundary-gt",
+        "original": "if self.max_payload_size is not None and len(payload) > self.max_payload_size:",
+        "mutated": "if self.max_payload_size is not None and len(payload) >= self.max_payload_size:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 265,
+        "operator": "or-to-and",
+        "original": "raise ValueError(\"max_payload_size must be a positive integer or None.\")",
+        "mutated": "raise ValueError(\"max_payload_size must be a positive integer and None.\")",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 77,
+        "operator": "drop-statement",
+        "original": "raise",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 265,
+        "operator": "drop-statement",
+        "original": "raise ValueError(\"max_payload_size must be a positive integer or None.\")",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 305,
+        "operator": "and-to-or",
+        "original": "if self.max_payload_size is not None and len(payload) > self.max_payload_size:",
+        "mutated": "if self.max_payload_size is not None or len(payload) > self.max_payload_size:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 438,
+        "operator": "false-to-true",
+        "original": "return False, None",
+        "mutated": "return True, None",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 74,
+        "operator": "or-to-and",
+        "original": "\" incomplete or truncated stream\"",
+        "mutated": "\" incomplete and truncated stream\"",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 68,
+        "operator": "boundary-gt",
+        "original": "if len(data) > max_size or decompressor.unconsumed_tail:",
+        "mutated": "if len(data) >= max_size or decompressor.unconsumed_tail:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 69,
+        "operator": "drop-statement",
+        "original": "raise self._payload_too_large()",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 449,
+        "operator": "false-to-true",
+        "original": "return False, None",
+        "mutated": "return True, None",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 263,
+        "operator": "boundary-le",
+        "original": "or max_payload_size <= 0",
+        "mutated": "or max_payload_size < 0",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 257,
+        "operator": "is-to-is-not",
+        "original": "if max_payload_size is None:",
+        "mutated": "if max_payload_size is not None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 84,
+        "operator": "drop-statement",
+        "original": "json = data",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 306,
+        "operator": "drop-statement",
+        "original": "raise self._payload_too_large()",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 279,
+        "operator": "true-to-false",
+        "original": "err._itsdangerous_too_large = True  # type: ignore[attr-defined]",
+        "mutated": "err._itsdangerous_too_large = False  # type: ignore[attr-defined]",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/url_safe.py",
+        "line": 66,
+        "operator": "drop-statement",
+        "original": "data = decompressor.decompress(json, max_size + 1)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/serializer.py",
+        "line": 433,
+        "operator": "drop-statement",
+        "original": "return False, None",
+        "mutated": "pass",
+        "killed": true
+      }
+    ]
+  },
+  "signer-key-rotation-introspection": {
+    "total": 20,
+    "killed": 13,
+    "score": 0.65,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 282,
+        "operator": "drop-statement",
+        "original": "raise BadSignature(f\"No {self.sep!r} found in value\")",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 250,
+        "operator": "drop-not",
+        "original": "return self._find_key_index(value, sig) is not None",
+        "mutated": "return self._find_key_index(value, sig) is None",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 264,
+        "operator": "drop-not",
+        "original": "raise BadSignature(f\"Signature {sig!r} does not match\", payload=value)",
+        "mutated": "raise BadSignature(f\"Signature {sig!r} does match\", payload=value)",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 304,
+        "operator": "drop-statement",
+        "original": "return index != len(self.secret_keys) - 1",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 250,
+        "operator": "drop-statement",
+        "original": "return self._find_key_index(value, sig) is not None",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 304,
+        "operator": "negate-neq",
+        "original": "return index != len(self.secret_keys) - 1",
+        "mutated": "return index == len(self.secret_keys) - 1",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 256,
+        "operator": "drop-not",
+        "original": "if self.sep not in signed_value:",
+        "mutated": "if self.sep in signed_value:",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 236,
+        "operator": "drop-statement",
+        "original": "return None",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 261,
+        "operator": "drop-not",
+        "original": "if self._find_key_index(value, sig) is not None:",
+        "mutated": "if self._find_key_index(value, sig) is None:",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 254,
+        "operator": "drop-statement",
+        "original": "signed_value = want_bytes(signed_value)",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 290,
+        "operator": "drop-statement",
+        "original": "raise BadSignature(f\"Signature {sig!r} does not match\", payload=value)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 285,
+        "operator": "drop-statement",
+        "original": "index = self._find_key_index(value, sig)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 290,
+        "operator": "drop-not",
+        "original": "raise BadSignature(f\"Signature {sig!r} does not match\", payload=value)",
+        "mutated": "raise BadSignature(f\"Signature {sig!r} does match\", payload=value)",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 261,
+        "operator": "is-not-to-is",
+        "original": "if self._find_key_index(value, sig) is not None:",
+        "mutated": "if self._find_key_index(value, sig) is None:",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 287,
+        "operator": "drop-not",
+        "original": "if index is not None:",
+        "mutated": "if index is None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 287,
+        "operator": "is-not-to-is",
+        "original": "if index is not None:",
+        "mutated": "if index is None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 281,
+        "operator": "in-to-not-in",
+        "original": "if self.sep not in signed_value:",
+        "mutated": "if self.sep not not in signed_value:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 250,
+        "operator": "is-not-to-is",
+        "original": "return self._find_key_index(value, sig) is not None",
+        "mutated": "return self._find_key_index(value, sig) is None",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 264,
+        "operator": "drop-statement",
+        "original": "raise BadSignature(f\"Signature {sig!r} does not match\", payload=value)",
+        "mutated": "pass",
+        "killed": false
+      },
+      {
+        "file": "src/itsdangerous/signer.py",
+        "line": 288,
+        "operator": "drop-statement",
+        "original": "return value, index",
+        "mutated": "pass",
+        "killed": true
+      }
+    ]
+  },
+  "timedelta-max-age": {
+    "total": 19,
+    "killed": 19,
+    "score": 1.0,
+    "clean_solution_passes": true,
+    "mutants": [
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 79,
+        "operator": "drop-statement",
+        "original": "return int(max_age.total_seconds())",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 65,
+        "operator": "or-to-and",
+        "original": "\"max_age must be an int, a datetime.timedelta, or None,\"",
+        "mutated": "\"max_age must be an int, a datetime.timedelta, and None,\"",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 195,
+        "operator": "boundary-gt",
+        "original": "f\"Signature age {age} > {max_age_seconds} seconds\",",
+        "mutated": "f\"Signature age {age} >= {max_age_seconds} seconds\",",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 193,
+        "operator": "boundary-gt",
+        "original": "if age > max_age_seconds:",
+        "mutated": "if age >= max_age_seconds:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 73,
+        "operator": "drop-statement",
+        "original": "return int(max_age)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 71,
+        "operator": "drop-statement",
+        "original": "raise ValueError(f\"max_age must not be negative, got {max_age!r}\")",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 190,
+        "operator": "is-not-to-is",
+        "original": "if max_age_seconds is not None:",
+        "mutated": "if max_age_seconds is None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 66,
+        "operator": "drop-not",
+        "original": "f\" not {type(max_age).__name__}\"",
+        "mutated": "f\" {type(max_age).__name__}\"",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 60,
+        "operator": "is-to-is-not",
+        "original": "if max_age is None:",
+        "mutated": "if max_age is not None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 77,
+        "operator": "drop-not",
+        "original": "raise ValueError(f\"max_age must not be negative, got {max_age!r}\")",
+        "mutated": "raise ValueError(f\"max_age must be negative, got {max_age!r}\")",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 71,
+        "operator": "drop-not",
+        "original": "raise ValueError(f\"max_age must not be negative, got {max_age!r}\")",
+        "mutated": "raise ValueError(f\"max_age must be negative, got {max_age!r}\")",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 138,
+        "operator": "drop-statement",
+        "original": "max_age_seconds = self.max_age_to_seconds(max_age)",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 76,
+        "operator": "boundary-lt",
+        "original": "if max_age < timedelta(0):",
+        "mutated": "if max_age <= timedelta(0):",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 83,
+        "operator": "drop-not",
+        "original": "f\" not {type(max_age).__name__}\"",
+        "mutated": "f\" {type(max_age).__name__}\"",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 190,
+        "operator": "drop-not",
+        "original": "if max_age_seconds is not None:",
+        "mutated": "if max_age_seconds is None:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 61,
+        "operator": "drop-statement",
+        "original": "return None",
+        "mutated": "pass",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 82,
+        "operator": "or-to-and",
+        "original": "\"max_age must be an int, a datetime.timedelta, or None,\"",
+        "mutated": "\"max_age must be an int, a datetime.timedelta, and None,\"",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 70,
+        "operator": "boundary-lt",
+        "original": "if max_age < 0:",
+        "mutated": "if max_age <= 0:",
+        "killed": true
+      },
+      {
+        "file": "src/itsdangerous/timed.py",
+        "line": 77,
+        "operator": "drop-statement",
+        "original": "raise ValueError(f\"max_age must not be negative, got {max_age!r}\")",
+        "mutated": "pass",
+        "killed": true
+      }
+    ]
+  }
+}

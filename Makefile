@@ -2,7 +2,7 @@ PY      ?= uv run --python 3.12 python
 COUNT   ?= 5
 TASKS   ?=
 
-.PHONY: setup prepare generate validate harden harbor mutate report all clean-work
+.PHONY: setup prepare generate validate harden harbor mutate baseline report all clean-work
 
 ## Install Harbor 0.25.x (the pipeline itself only needs the Python standard library)
 setup:
@@ -33,6 +33,10 @@ harbor:
 ## Mutation testing of every task's hidden tests
 mutate:
 	$(PY) -m clickforge mutate $(TASKS)
+
+## Score single-shot baseline models on the tasks
+baseline:
+	$(PY) -m clickforge baseline $(TASKS)
 
 ## Write evidence/SUMMARY.md
 report:
